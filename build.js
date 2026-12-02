@@ -21,7 +21,7 @@ body = body
   .replace(/__API_URL__/g, API || '__API_URL__')
   .replace(/<!--resume-link-->/g, hasResume ? '<a class="btn" href="resume.pdf" target="_blank" rel="noopener">Resume (PDF)</a>' : '');
 
-const shareTitle = 'Ishir Vasavada · Building products people rely on';
+const shareTitle = 'Ishir Vasavada · I make complex products feel simple';
 const head = `<!doctype html>
 <html lang="en">
 <head>
