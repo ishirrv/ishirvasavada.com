@@ -649,34 +649,42 @@ mark{background:var(--accent-soft);color:var(--accent);border-radius:3px;padding
 }
 
 .mx{margin-top:8px}
-.mx-flow{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
-.mx-step{position:relative;display:flex;flex-direction:column;padding:20px 20px 18px;border:1px solid var(--rule);border-radius:14px;background:var(--panel)}
-.mx-step + .mx-step::before{content:"";position:absolute;left:-12px;top:44px;width:10px;height:10px;border-top:2px solid var(--ink-3);border-right:2px solid var(--ink-3);transform:translateX(-1px) rotate(45deg)}
-.mx-n{position:absolute;top:16px;right:18px;font-family:var(--f-mono);font-size:12px;color:var(--ink-3)}
-.mx svg{display:block;width:120px;height:48px;margin-bottom:16px;overflow:visible}
-.mx svg .f{fill:color-mix(in srgb,var(--ink) 16%,var(--panel))}
-.mx svg .a{fill:var(--accent)}
-.mx svg .on{fill:none;stroke:var(--accent-ink);stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
-.mx svg .k{fill:none;stroke:var(--ink-3);stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
-.mx svg .k2{fill:none;stroke:var(--ok);stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
-.mx svg .ka{fill:none;stroke:var(--accent);stroke-width:3;stroke-linecap:round}
-.mx svg .knob{fill:var(--panel);stroke:var(--accent);stroke-width:2.5}
-.mx svg .ok rect{fill:var(--ok)}
-.mx svg .ok rect.w{fill:var(--warn)}
-.mx-step h3{margin:0;font-size:var(--t-md);font-weight:600;letter-spacing:-.01em}
-.mx-step > p{margin:6px 0 0;font-size:var(--t-sm);color:var(--ink-2)}
-.mx-step .mx-ex{margin-top:14px;padding:10px 12px;border-radius:10px;background:var(--paper);border:1px solid var(--rule);color:var(--ink);font-size:var(--t-sm)}
-.mx-ex b{display:block;margin-bottom:2px;font-family:var(--f-mono);font-size:10.5px;font-weight:500;letter-spacing:.08em;text-transform:uppercase;color:var(--ink-3)}
-.mx-k{margin-top:auto;padding-top:14px;font-family:var(--f-mono);font-size:11px;letter-spacing:.02em;color:var(--ink-3)}
+.hx{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:14px}
+.hx-frame{position:relative;padding:30px 18px 18px;border:1.5px dashed var(--accent-mid);border-radius:18px;background:color-mix(in srgb,var(--panel) 50%,transparent)}
+.hx-lab{position:absolute;top:-11px;left:18px;padding:2px 10px;border-radius:999px;background:var(--accent);color:var(--accent-ink);font:600 11px/1.5 var(--f-mono);letter-spacing:.06em;text-transform:uppercase}
+.hx-steps{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:26px}
+.hx-step{position:relative;display:flex;flex-direction:column;gap:6px;padding:16px 16px 14px;border:1px solid var(--rule);border-radius:14px;background:var(--panel)}
+.hx-step + .hx-step::before{content:"";position:absolute;left:-21px;top:34px;width:16px;height:2px;background:var(--ink-3)}
+.hx-step + .hx-step::after{content:"";position:absolute;left:-9px;top:30px;border:5px solid transparent;border-left:7px solid var(--ink-3);border-right:0}
+.hx-n{display:grid;place-items:center;width:26px;height:26px;border-radius:50%;background:var(--ink);color:var(--paper);font:600 12px/1 var(--f-mono)}
+.hx-core .hx-n{background:var(--accent);color:var(--accent-ink)}
+.hx-t{margin-top:4px;font-weight:600;font-size:var(--t-md);letter-spacing:-.01em;line-height:1.3}
+.hx-model{align-self:flex-start;padding:3px 9px;border-radius:999px;border:1px solid var(--accent);color:var(--accent);font:600 11px/1.4 var(--f-mono);letter-spacing:.04em}
+.hx-d{font-size:var(--t-sm);color:var(--ink-2);line-height:1.45}
+.hx-ex{margin-top:6px;padding:8px 10px;border-radius:9px;background:var(--paper);border:1px solid var(--rule);font-size:13px;line-height:1.4;color:var(--ink)}
+.hx-ex i{display:block;font-style:normal;font-family:var(--f-mono);font-size:10px;letter-spacing:.08em;text-transform:uppercase;color:var(--ink-3);margin-bottom:2px}
+.hx-k{margin-top:auto;padding-top:8px;font-family:var(--f-mono);font-size:11px;color:var(--ink-3)}
+.hx-loop{position:relative;margin:10px 0 0 calc((100% - 78px)*.375 + 26px);width:calc((100% - 78px)/4 + 26px);height:26px;border:2px dashed var(--accent);border-top:0;border-radius:0 0 14px 14px}
+.hx-loop::before{content:"";position:absolute;left:-7px;top:-8px;border:6px solid transparent;border-bottom:8px solid var(--accent);border-top:0}
+.hx-loop span{position:absolute;left:50%;bottom:-11px;transform:translateX(-50%);padding:0 8px;background:color-mix(in srgb,var(--panel) 50%,var(--band));font:600 11px/1.6 var(--f-mono);letter-spacing:.04em;color:var(--accent);white-space:nowrap}
+.hx-out{position:relative;display:flex;flex-direction:column;align-items:center;gap:4px;padding:14px 16px;border-radius:14px;background:color-mix(in srgb,var(--ok) 14%,var(--panel));border:1px solid color-mix(in srgb,var(--ok) 40%,var(--rule));font-weight:600;font-size:var(--t-sm)}
+.hx-out span{display:grid;place-items:center;width:28px;height:28px;border-radius:50%;background:var(--ok);color:#fff;font-size:15px}
+.hx-out::before{content:"";position:absolute;left:-14px;top:50%;width:10px;height:2px;background:var(--ink-3)}
+@media (max-width:1000px){
+  .hx{grid-template-columns:1fr}
+  .hx-steps{grid-template-columns:1fr;gap:22px}
+  .hx-step + .hx-step::before{left:28px;top:-19px;width:2px;height:16px}
+  .hx-step + .hx-step::after{left:24px;top:-8px;border:5px solid transparent;border-top:7px solid var(--ink-3);border-bottom:0}
+  .hx-loop{height:auto;margin:14px 0 0;width:auto;border:0}
+  .hx-loop::before{display:none}
+  .hx-loop span{position:static;transform:none;display:inline-block;padding:4px 10px;border:1.5px dashed var(--accent);border-radius:999px;background:none}
+  .hx-loop span::before{content:"↺ Step 3 → 2: "}
+  .hx-out{flex-direction:row;justify-self:start}
+  .hx-out::before{display:none}
+}
 .mx-foot{display:flex;align-items:center;justify-content:space-between;gap:12px 24px;flex-wrap:wrap;margin-top:16px}
 .mx-foot p{margin:0;max-width:78ch;font-size:var(--t-sm);color:var(--ink-2)}
 .mx-foot b{color:var(--ink);font-weight:600}
-@media (max-width:1000px){ .mx-flow{grid-template-columns:repeat(2,minmax(0,1fr))} .mx-step:nth-child(3)::before{display:none} }
-@media (max-width:620px){
-  .mx-flow{grid-template-columns:1fr;gap:12px}
-  .mx-step + .mx-step::before,.mx-step:nth-child(3)::before{display:block;left:28px;top:-12px;transform:translateY(-1px) rotate(135deg)}
-  .mx svg{width:96px;height:38px;margin-bottom:12px}
-}
 
 /* ——— path / timeline ——— */
 .tl-scroll{overflow-x:auto;padding-bottom:6px}
@@ -1127,8 +1135,8 @@ html:has(.demo[open]){overflow:hidden}
 /* dark mode: depth and glow */
 @media (prefers-color-scheme: dark){ :root:not([data-theme="light"]) .hero{background:radial-gradient(55% 75% at 14% 22%,color-mix(in srgb,var(--accent) 14%,transparent),transparent 72%),radial-gradient(40% 60% at 92% 30%,color-mix(in srgb,var(--accent) 7%,transparent),transparent 70%)} }
 :root[data-theme="dark"] .hero{background:radial-gradient(55% 75% at 14% 22%,color-mix(in srgb,var(--accent) 14%,transparent),transparent 72%),radial-gradient(40% 60% at 92% 30%,color-mix(in srgb,var(--accent) 7%,transparent),transparent 70%)}
-@media (prefers-color-scheme: dark){ :root:not([data-theme="light"]) .pcard,:root:not([data-theme="light"]) .jcard,:root:not([data-theme="light"]) .badge,:root:not([data-theme="light"]) .e-card,:root:not([data-theme="light"]) .mx-step,:root:not([data-theme="light"]) .demo,:root:not([data-theme="light"]) .ask,:root:not([data-theme="light"]) .kpal,:root:not([data-theme="light"]) .btn:not(.primary){box-shadow:inset 0 1px 0 rgb(255 255 255 / .045)} }
-:root[data-theme="dark"] .pcard,:root[data-theme="dark"] .jcard,:root[data-theme="dark"] .badge,:root[data-theme="dark"] .e-card,:root[data-theme="dark"] .mx-step,:root[data-theme="dark"] .demo,:root[data-theme="dark"] .ask,:root[data-theme="dark"] .kpal,:root[data-theme="dark"] .btn:not(.primary){box-shadow:inset 0 1px 0 rgb(255 255 255 / .045)}
+@media (prefers-color-scheme: dark){ :root:not([data-theme="light"]) .pcard,:root:not([data-theme="light"]) .jcard,:root:not([data-theme="light"]) .badge,:root:not([data-theme="light"]) .e-card,:root:not([data-theme="light"]) .hx-step,:root:not([data-theme="light"]) .demo,:root:not([data-theme="light"]) .ask,:root:not([data-theme="light"]) .kpal,:root:not([data-theme="light"]) .btn:not(.primary){box-shadow:inset 0 1px 0 rgb(255 255 255 / .045)} }
+:root[data-theme="dark"] .pcard,:root[data-theme="dark"] .jcard,:root[data-theme="dark"] .badge,:root[data-theme="dark"] .e-card,:root[data-theme="dark"] .hx-step,:root[data-theme="dark"] .demo,:root[data-theme="dark"] .ask,:root[data-theme="dark"] .kpal,:root[data-theme="dark"] .btn:not(.primary){box-shadow:inset 0 1px 0 rgb(255 255 255 / .045)}
 @media (prefers-color-scheme: dark){ :root:not([data-theme="light"]) .pcard:hover{box-shadow:inset 0 1px 0 rgb(255 255 255 / .06),0 18px 40px -22px color-mix(in srgb,var(--pc) 60%,transparent)} }
 :root[data-theme="dark"] .pcard:hover{box-shadow:inset 0 1px 0 rgb(255 255 255 / .06),0 18px 40px -22px color-mix(in srgb,var(--pc) 60%,transparent)}
 @media (prefers-color-scheme: dark){ :root:not([data-theme="light"]) .band{border-top:1px solid var(--rule);border-bottom:1px solid var(--rule)} }
@@ -1501,15 +1509,22 @@ html:has(.demo[open]){overflow:hidden}
 <section class="sheet wrap band" id="method" aria-labelledby="h-method">
   <div class="sheet-head">
     <div><span class="tag"><b>Sheet 02</b> Method</span><h2 id="h-method">How I build with agents</h2></div>
-    <p class="lede">An AI agent is a model running inside a harness: the code around it that supplies tools and context, carries out each step the model picks, checks the result and loops until the task is done. Here's how I build the harness, in four steps, with one example: the agentic rules engine I launched at Zuora. A billing admin describes a pricing rule in plain English, and the agent builds it with the right feature.</p>
+    <p class="lede">An AI agent isn't a model. It's software that uses a model, like an LLM, to decide each next step, then uses tools to act, checks the result and repeats until the task is done. The code around the model is called the harness. Here's how I build it, with one example: the agentic rules engine I launched at Zuora, where a billing admin describes a pricing rule in plain English.</p>
   </div>
   <div class="mx">
-    <ol class="mx-flow">
-      <li class="mx-step"><span class="mx-n">1</span><svg viewBox="0 0 120 48" aria-hidden="true" focusable="false"><g class="f"><rect x="2" y="3" width="15" height="10" rx="2.5"/><rect x="2" y="19" width="15" height="10" rx="2.5"/><rect x="2" y="35" width="15" height="10" rx="2.5"/></g><path class="k" d="M17 8h20c16 0 14 16 30 16M17 24h50M17 40h20c16 0 14-16 30-16"/><circle class="a" cx="78" cy="24" r="10"/><path class="on" d="M73.5 24.5l3 3 6-6.5"/></svg><h3>Give it the right information</h3><p>I connect the data the task needs and leave out the rest. In my experience, missing information causes more mistakes than the wording of the prompt.</p><p class="mx-ex"><b>Example</b>The customer's products, price plans and custom fields, plus how each rule feature works.</p><span class="mx-k">Context · MCP</span></li>
-      <li class="mx-step"><span class="mx-n">2</span><svg viewBox="0 0 120 48" aria-hidden="true" focusable="false"><circle class="a" cx="24" cy="24" r="10"/><path class="k" d="M24 7a17 17 0 0 1 16 11M40 18l1-6.5M40 18l-6.5-.5M24 41a17 17 0 0 1-16-11M8 30l-1 6.5M8 30l6.5.5"/><path class="k" d="M46 24h14M60 24c9 0 7-15 16-15M60 24h16M60 24c9 0 7 15 16 15"/><g class="f"><rect x="76" y="4" width="14" height="10" rx="2.5"/><rect x="76" y="19" width="14" height="10" rx="2.5"/><rect x="76" y="34" width="14" height="10" rx="2.5"/></g></svg><h3>Let one agent do the work</h3><p>One agent plans the steps and uses tools to carry them out, including picking the right tool for the job. I add helper agents only when steps can run at the same time.</p><p class="mx-ex"><b>Example</b>Matches the request to the right feature: a decision table for lookups, a decision tree for if-then steps, a JavaScript function for custom math.</p><span class="mx-k">Tool use · Subagents</span></li>
-      <li class="mx-step"><span class="mx-n">3</span><svg viewBox="0 0 120 48" aria-hidden="true" focusable="false"><g class="ok"><rect x="2" y="6" width="11" height="15" rx="2.5"/><rect x="17" y="6" width="11" height="15" rx="2.5"/><rect x="32" y="6" width="11" height="15" rx="2.5"/><rect x="47" y="6" width="11" height="15" rx="2.5"/><rect x="62" y="6" width="11" height="15" rx="2.5"/><rect x="77" y="6" width="11" height="15" rx="2.5"/><rect x="2" y="25" width="11" height="15" rx="2.5"/><rect x="17" y="25" width="11" height="15" rx="2.5"/><rect x="32" y="25" width="11" height="15" rx="2.5"/><rect x="47" y="25" width="11" height="15" rx="2.5" class="w"/><rect x="62" y="25" width="11" height="15" rx="2.5"/><rect x="77" y="25" width="11" height="15" rx="2.5"/></g><path class="k2" d="M100 13l4 4 8-9M100 32l4 4 8-9"/></svg><h3>Check the work</h3><p>Before building, I write tests that describe a good result. Every change has to pass them, including tests where an agent clicks through the product like a user.</p><p class="mx-ex"><b>Example</b>Runs the rule against sample billing cases, fixes what fails and runs them again.</p><span class="mx-k">Evals · Computer use</span></li>
-      <li class="mx-step"><span class="mx-n">4</span><svg viewBox="0 0 120 48" aria-hidden="true" focusable="false"><circle class="f" cx="10" cy="9" r="5"/><path class="f" d="M1 24a9 9 0 0 1 18 0z"/><path class="k" d="M4 38h112"/><path class="ka" d="M4 38h42"/><circle class="knob" cx="46" cy="38" r="6.5"/><rect class="f" x="100" y="12" width="14" height="11" rx="2.5"/><path class="k" d="M103 12V9a4 4 0 0 1 8 0v3"/></svg><h3>A person signs off</h3><p>Small actions that can be undone run on their own. Bigger ones wait for a person. I widen the limits only as results hold up.</p><p class="mx-ex"><b>Example</b>The admin reviews the rule and its test results before it touches live billing.</p><span class="mx-k">Human in the loop</span></li>
-    </ol>
+    <div class="hx">
+      <div class="hx-frame">
+        <span class="hx-lab">Agent = model + harness</span>
+        <ol class="hx-steps">
+          <li class="hx-step"><span class="hx-n">1</span><b class="hx-t">Give it the right information</b><span class="hx-d">Only the data the task needs</span><span class="hx-ex"><i>Example</i>The customer's products, price plans and fields</span><span class="hx-k">Context · MCP</span></li>
+          <li class="hx-step hx-core"><span class="hx-n">2</span><b class="hx-t">The model decides, tools act</b><span class="hx-model">Model (LLM)</span><span class="hx-d">One agent plans each step; helpers only for parallel work</span><span class="hx-ex"><i>Example</i>Picks a table, tree or function, then builds it</span><span class="hx-k">Tool use · Subagents</span></li>
+          <li class="hx-step"><span class="hx-n">3</span><b class="hx-t">Tests check the work</b><span class="hx-d">Written before building; every change must pass</span><span class="hx-ex"><i>Example</i>Sample billing cases, rerun after each fix</span><span class="hx-k">Evals · Computer use</span></li>
+          <li class="hx-step"><span class="hx-n">4</span><b class="hx-t">A person signs off</b><span class="hx-d">Small, reversible actions run on their own; bigger ones wait for approval</span><span class="hx-ex"><i>Example</i>The admin approves before it touches live billing</span><span class="hx-k">Human in the loop</span></li>
+        </ol>
+        <div class="hx-loop" aria-label="If a test fails, the agent fixes it and tries again"><span>Fails? Fix and retry</span></div>
+      </div>
+      <div class="hx-out" aria-label="Then it goes live"><span aria-hidden="true">✓</span>Live</div>
+    </div>
     <div class="mx-foot">
       <p><b>Also part of the setup:</b> saved instructions agents can reuse (skills), the smallest model that handles each step well, and hosted platforms for long-running tasks.</p>
       <button class="btn mx-try" type="button" data-go="rules">Try the rules engine <span aria-hidden="true">→</span></button>
