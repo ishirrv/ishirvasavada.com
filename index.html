@@ -1111,6 +1111,8 @@ html:has(.demo[open]){overflow:hidden}
 .e-src{font-size:13px;color:var(--ink-2);text-decoration:underline;text-decoration-color:var(--rule);text-underline-offset:3px}
 .e-src:hover{color:var(--ink);text-decoration-color:currentColor}
 .e-av{font-size:13px;letter-spacing:.02em}
+.e-av{width:48px;height:48px}
+.e-ph{display:block;padding:0;border:1px solid var(--rule);background:var(--panel)}
 @media (max-width:900px){ .e-row{grid-auto-flow:column;grid-template-columns:none;grid-auto-columns:85%;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:8px} .e-card{scroll-snap-align:start} }
 /* ⌘K command palette */
 .k-btn{display:inline-flex;align-items:center;gap:8px;padding:6px 8px 6px 10px;border:1px solid var(--rule);border-radius:8px;background:var(--panel);color:var(--ink-2);font:inherit;font-size:12px;cursor:pointer;margin-right:4px}
@@ -2363,7 +2365,7 @@ document.addEventListener('click', e => {
 
   // Recommendations from LinkedIn, copied word for word. Leave q empty until the real text is in.
   const E = [
-    { n: 'Shane Wiggins', i: 'SW', t: 'VP, AI Strategy & Products', co: 'Bigeye', r: 'Managed Ishir directly', c: '#3B6FD8',
+    { n: 'Shane Wiggins', i: 'SW', img: 'data:image/webp;base64,UklGRvgEAABXRUJQVlA4IOwEAABQGACdASpgAGAAPl0kkEUjoiGY7M3AOAXEsYBlzj/BwPd26qVD3kHdPBLMQCSGkfQERMsOXR9vOjkcArn8fWcrvmiL6xnwvsMc1dA91g0+8TKky2D/NY+iotC2eeydaSgw2KDOFMUuAUM7sbZtkMe0OwsxnPXSRDEx3Hy1706gALeWHyGadodYdImlHNLCpivDYpLu7ATX7nIfCi6gvdv5XXqrPr6A/R/XQXPrFgJvH6g/F2NucCSoLqKfy70i8EdY7p3EUX0hyaraAAD+/0+CkbhlGOI+V1srkOZCwH33upNwsc8qpI6VeqIgCBCD+Zhhf7P/tCvMG4+INdjT10C/raV3rl+EzDLQo9tN69Cx4vSZevy2lguVYgb/3FnGs6rxVD/4ENXE7YDTXFkdHJobj4xLNhxRcL0WV7FmU4UYRxnkGlK2F8F7B9IQNsUMN5uGOhF6zPzuvIHNxLHBXaO8uulK5ITmt1Mc6gbbGXl1q3rGeF/Lrqh2TuhNQYqNZQ0KDEWTpaYnosjIe/ByTveG2bNSj3MpO9R/MilEpC/geuXMQWLFQCkhdxdnRQBUSm1ak5rCnwXMBnLkpkhINPSUHtxFlGxM4E5DsM9I/atTJxEFxQxmChNpvPrM37NmpwvrpfqoebbD8EFUuO8N19e55W6x7uYKJ0/Wm1x0VDDthjObZz1Y22PpDTN0gdwJl3EPPnyyMmlIazGnfPBdAitouV5x81LCiYWirSIIcjcNSeRr+D+VWumvxt96jf/AmaQHQRPapu4T0blieJhdryzhbV8eBjDeIsQ66kxMOt5hALMxgDrNKIv091w7/O+73Q6NbzAFR58vMP+xs7lFnHskmna4MyNmeloUtUQvmXsPRTgKdEYwfVkT6mFt29ar2AJ53IADzV0PnnOvmwkWDsUkQ0UpRL/a11jqR31fciSWeLgsqEGc4TveQ9qynCOOTKovM/CamXvDWsZisP7w3ig+4pSv56nu5I2MqpeH2hKws+AEmfXC0I0Zcv67syPGjXT+A9mFzk66TKjhRU1479lcYEwdBtUZyRBP1WS2MaloeOZ6KehPf90+Rh8AC78Axtdz3fO+m68/iuXgU8iMm/Cvi2sPd1hJvu9WL/yyjz4ksmtqZDpq3QU7RiQW9xK2E5jB9ijTICiI8aM8Xymg2EDO5xXwWTk+eEgwqVxmRFEUnY+9PHV6+b/x2uIJzH9OZI/hy1rkzKyvwOwQHqu+CY9c/YkfR0BKzbP4hczNGhLDL3G5q9X/dsdy95E/KoUznO/KgZqlteg1WasKE+rR337Drw4rSTKdkDpP7ZX07yed5uTKX4ZMgpVyH+WjWy1S73d42lo29FxIy4VFniK1bERJzk76/hF4PVVJGqUiG/ydXA5CTtq3oA7HHj21+9VIxBjoVeBdhlbTr9a8JlsoKNKzwmoozUFLkve8tLVXosbkPqUEwXOaqer2cZg42X8REE8/5dB9ob7R972mlfE5GtVESA2hOHSA8yf/j5NZ3kpSyEJiWg0FCTR4kZ1URyqtPD09ckxj5xLTw0CYtMRT/iU4UntkVPco4rhpJuZ3gjgplM4RBCquOqGLAd6sAKJ7060CMp7UO6y+xfk9sj42fFf/+2KKb2d+varocsf4l2SIkEdHdFAeZMqvaAqXc37dPsYuWyG1YlQNLfrvAAA=', t: 'VP, AI Strategy & Products', co: 'Bigeye', r: 'Managed Ishir directly', c: '#3B6FD8',
       q: ['We had the great privilege and honor seeing Ishir blossom into a core role on our Product Management team. It was remarkable to see how quickly he onboarded, executed and excelled while owning a key platform initiative. Ishir maintains his cool, calm and collected demeanor while providing clear and meaningful guidance to the team of customers, engineers, UX designers, tech writers and consultants.',
           'Ishir is an absolute pleasure to work with and a product professional; any team would be lucky to land him.'] },
     { n: 'Zoey (Zhenghe) Zhang', i: 'ZZ', t: 'Senior Product Designer', co: 'ServiceTitan', r: 'Worked with Ishir on the same team', c: '#C2477B',
@@ -2373,7 +2375,7 @@ document.addEventListener('click', e => {
           'He had thorough understanding of the business requirements and ensured clear communication of technical specs across multiple Dev teams. Resultantly, the final product was delivered on time and solved client needs. He will be a great ally for any Technical team he works with.'] },
   ];
   const ready = E.every(e => e.q && e.q.length);
-  $('#e-row').innerHTML = E.map(e => `<figure class="e-card" style="--ec:${e.c};margin:0"><blockquote class="e-q">${e.q.map(t => `<p>${esc(t)}</p>`).join('')}</blockquote><figcaption class="e-p"><span class="e-av" aria-hidden="true">${esc(e.i)}</span><span><span class="e-nm">${esc(e.n)}</span><span class="e-ti">${esc(e.t)}${e.co ? ` <span class="e-co">· ${esc(e.co)}</span>` : ''}</span><span class="e-r">${esc(e.r)}</span></span></figcaption></figure>`).join('');
+  $('#e-row').innerHTML = E.map(e => `<figure class="e-card" style="--ec:${e.c};margin:0"><blockquote class="e-q">${e.q.map(t => `<p>${esc(t)}</p>`).join('')}</blockquote><figcaption class="e-p">${e.img ? `<img class="e-av e-ph" src="${e.img}" alt="${esc(e.n)}" width="48" height="48" loading="lazy">` : `<span class="e-av" aria-hidden="true">${esc(e.i)}</span>`}<span><span class="e-nm">${esc(e.n)}</span><span class="e-ti">${esc(e.t)}${e.co ? ` <span class="e-co">· ${esc(e.co)}</span>` : ''}</span><span class="e-r">${esc(e.r)}</span></span></figcaption></figure>`).join('');
   if (!ready) $('#endorse').hidden = true;
 }
 
