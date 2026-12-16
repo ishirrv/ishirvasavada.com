@@ -12,6 +12,8 @@ SITE_URL=https://ishirvasavada.com node build.js
 
 Drop a `resume.pdf` next to `index.html` and the build adds a "Resume (PDF)" button to the hero and contact sections.
 
+The master resume source is `resume/resume.html`. Edit it, then run `node resume/build.js` to regenerate `resume.pdf` (one page, US Letter, TrueType fonts so applicant tracking systems can read the text).
+
 ## Going live on GitHub Pages
 
 1. Buy the domain.
