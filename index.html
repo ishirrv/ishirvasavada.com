@@ -970,17 +970,24 @@ html:has(.demo[open]){overflow:hidden}
 /* proof stats */
 .skills{margin-top:44px}
 .sk-k{margin:0 0 10px;font-family:var(--f-mono);font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--ink-3)}
-.sk-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border:1px solid var(--rule);border-radius:16px;background:var(--panel);overflow:hidden}
+.sk-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));margin-top:12px;border:1px solid var(--rule);border-radius:16px;background:var(--panel);overflow:hidden}
 .sk{display:flex;flex-direction:column;padding:18px 18px 14px;border-left:1px solid var(--rule)}
 .sk:first-child{border-left:0}
 .sk-t{display:flex;align-items:center;gap:9px;margin:0;font-size:var(--t-md);font-weight:600;letter-spacing:-.01em}
 .sk-t svg{flex:none;color:var(--accent)}
-.sk ul{display:flex;flex-wrap:wrap;gap:6px;margin:14px 0 16px;padding:0;list-style:none}
-.sk li{padding:4px 9px;border-radius:7px;background:color-mix(in srgb,var(--ink) 6%,transparent);font-size:13px;line-height:1.4;color:var(--ink)}
+.sk ul,.sk-s ul{display:flex;flex-wrap:wrap;gap:6px;margin:14px 0 16px;padding:0;list-style:none}
+.sk li,.sk-s li{padding:4px 9px;border-radius:7px;background:color-mix(in srgb,var(--ink) 6%,transparent);font-size:13px;line-height:1.4;color:var(--ink)}
 .sk-go{margin-top:auto;padding:4px 0;font-family:var(--f-mono);font-size:11px;letter-spacing:.02em;color:var(--ink-2);text-decoration:none}
 .sk-go:hover{color:var(--accent);text-decoration:underline;text-underline-offset:3px}
-@media (max-width:1000px){ .sk-grid{grid-template-columns:repeat(2,minmax(0,1fr))} .sk:nth-child(odd){border-left:0} .sk:nth-child(n+3){border-top:1px solid var(--rule)} }
-@media (max-width:560px){ .skills{margin-top:32px} .sk-grid{grid-template-columns:1fr} .sk{border-left:0;padding:14px 16px 10px} .sk + .sk{border-top:1px solid var(--rule)} .sk ul{margin:10px 0 8px} .sk-go{padding:10px 0} }
+.sk-ai{padding:18px 18px 14px;border:1px solid var(--accent-mid);border-radius:16px;background:color-mix(in srgb,var(--accent) 5%,var(--panel))}
+.sk-ai-g{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:20px 24px;margin-top:14px}
+.sk-s{display:flex;flex-direction:column}
+.sk-s > p{margin:0;font-size:var(--t-sm);font-weight:600;color:var(--ink-2)}
+.sk-s ul{margin:9px 0 12px}
+.sk-s li{background:var(--panel);box-shadow:inset 0 0 0 1px var(--accent-mid)}
+@media (max-width:1000px){ .sk-ai-g{grid-template-columns:repeat(2,minmax(0,1fr))} }
+@media (max-width:760px){ .sk-grid{grid-template-columns:1fr} .sk{border-left:0} .sk + .sk{border-top:1px solid var(--rule)} }
+@media (max-width:560px){ .skills{margin-top:32px} .sk-ai{padding:14px 16px 8px} .sk-ai-g{grid-template-columns:1fr;gap:12px} .sk{padding:14px 16px 8px} .sk ul{margin:10px 0 6px} .sk-s ul{margin:8px 0 2px} .sk-go{padding:10px 0} }
 .stat.go{display:block;color:inherit;text-decoration:none;cursor:pointer;transition:background .2s ease}
 .stat.go .proof{display:inline-flex;align-items:center;gap:5px;margin-top:10px;font-family:var(--f-mono);font-size:11px;letter-spacing:.04em;color:var(--ink-3);opacity:1;transition:opacity .2s ease,gap .2s ease}
 .stat.go:hover .proof,.stat.go:focus-visible .proof{color:var(--accent);gap:9px}
@@ -1157,10 +1164,18 @@ html:has(.demo[open]){overflow:hidden}
   </div>
   <div class="skills" role="group" aria-labelledby="h-range">
     <p class="sk-k" id="h-range">Skills</p>
+    <div class="sk-ai">
+      <p class="sk-t"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l2.2 6.8L21 12l-6.8 2.2L12 21l-2.2-6.8L3 12l6.8-2.2z"/></svg>AI</p>
+      <div class="sk-ai-g">
+        <div class="sk-s"><p>Agents</p><ul><li>Agentic workflows</li><li>Persistent agents</li><li>Multi-agent orchestration</li><li>Human-in-the-loop design</li></ul><a class="sk-go" href="#jc" data-go="jc">See it: Materials buying agent <span aria-hidden="true">→</span></a></div>
+        <div class="sk-s"><p>Context and tools</p><ul><li>Context engineering</li><li>Agent skills</li><li>MCP &amp; tool use</li><li>Prototyping in code</li></ul><a class="sk-go" href="#method" data-go="method">See it: How I build with agents <span aria-hidden="true">→</span></a></div>
+        <div class="sk-s"><p>Models</p><ul><li>Computer vision</li><li>Multimodal LLMs</li><li>Decision models</li><li>Model selection &amp; cost</li></ul><a class="sk-go" href="#plan" data-go="plan">See it: Blueprint vision agent <span aria-hidden="true">→</span></a></div>
+        <div class="sk-s"><p>Quality</p><ul><li>LLM evals</li><li>Guardrails</li><li>Computer-use testing</li></ul><a class="sk-go" href="#rules" data-go="rules">See it: Rules engine tests <span aria-hidden="true">→</span></a></div>
+      </div>
+    </div>
     <div class="sk-grid">
       <div class="sk"><p class="sk-t"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19V5M4 19h16M8 15l4-5 3 3 5-7"/></svg>Strategy</p><ul><li>Product taste</li><li>Pricing &amp; packaging</li><li>Unit economics</li><li>Business models</li><li>Go-to-market</li></ul><a class="sk-go" href="#journey" data-go="journey">See it: Results by role <span aria-hidden="true">→</span></a></div>
       <div class="sk"><p class="sk-t"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="6"/><path d="M20 20l-4.5-4.5"/></svg>Discovery and delivery</p><ul><li>Customer discovery</li><li>Prioritization</li><li>Experimentation</li><li>Spec writing</li><li>0 → 1</li><li>Mobile apps</li><li>Stakeholder alignment</li></ul><a class="sk-go" href="#eco" data-go="eco">See it: Ecodrop app <span aria-hidden="true">→</span></a></div>
-      <div class="sk"><p class="sk-t"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l2.2 6.8L21 12l-6.8 2.2L12 21l-2.2-6.8L3 12l6.8-2.2z"/></svg>AI</p><ul><li>Agentic workflows</li><li>LLM evals</li><li>Prototyping in code</li><li>Human-in-the-loop design</li><li>Model selection &amp; cost</li></ul><a class="sk-go" href="#rules" data-go="rules">See it: Rules engine <span aria-hidden="true">→</span></a></div>
       <div class="sk"><p class="sk-t"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l8 4.5-8 4.5-8-4.5zM4 12l8 4.5 8-4.5M4 16.5L12 21l8-4.5"/></svg>Platform and data</p><ul><li>Platform &amp; APIs</li><li>Data modeling</li><li>SQL &amp; analytics</li><li>Privacy &amp; compliance</li></ul><a class="sk-go" href="#risk" data-go="risk">See it: Privacy assessments <span aria-hidden="true">→</span></a></div>
     </div>
   </div>
@@ -2548,7 +2563,7 @@ document.querySelectorAll('.trace').forEach(tr => {
     e.preventDefault();
     const go = a.dataset.go;
     if (go === 'zuora') document.dispatchEvent(new CustomEvent('iv:role', { detail: 'Zuora' }));
-    else if (go === 'journey') $('#journey').scrollIntoView({ behavior: reduce ? 'auto' : 'smooth' });
+    else if (go === 'journey' || go === 'method') $('#' + go).scrollIntoView({ behavior: reduce ? 'auto' : 'smooth' });
     else $(`.pcard[data-p="${go}"]`)?.click();
     track('proof', go);
   }));
