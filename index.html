@@ -11,20 +11,20 @@
   --panel:#FAFBF9;
   --ink:#14181D;
   --ink-2:#525A64;
-  --ink-3:#737B85;
+  --ink-3:#5F6771;
   --band:#E6E9E3;      /* solid section band */
-  --c-eco:#1C7A4B; --c-rec:#6D3FC4; --c-plan:#B0570C; --c-jc:#0E7A86;
-  --c-rules:#007A6B; --f-rules:#00D2B9; --on-rules:#103425;   /* Zuora: Teal, Bush */
-  --c-risk:#008665; --f-risk:#6CEEAD; --on-risk:#000000;     /* OneTrust: Jade, Mint, black */
-  --danger:#B4235A;  /* one color per product */
+  --c-eco:#1C7A4B; --c-rec:#6D3FC4; --c-plan:#9C4C0A; --c-jc:#0C6C77;
+  --c-rules:#007061; --f-rules:#00D2B9; --on-rules:#103425;   /* Zuora: Teal, Bush */
+  --c-risk:#00704F; --f-risk:#6CEEAD; --on-risk:#000000;     /* OneTrust: Jade, Mint, black */
+  --danger:#A81E52;  /* one color per product */
   --rule:#D2D6D0;
   --grid:rgba(20,24,29,.045);
   --accent:#1E43D6;     /* blue-line print */
   --accent-ink:#FFFFFF;
   --accent-soft:rgba(30,67,214,.09);
   --accent-mid:rgba(30,67,214,.22);
-  --ok:#1C7A4B; --ok-soft:rgba(28,122,75,.12);
-  --warn:#B0570C; --warn-soft:rgba(176,87,12,.12);
+  --ok:#166B40; --ok-soft:rgba(28,122,75,.12);
+  --warn:#96480A; --warn-soft:rgba(176,87,12,.12);
   --f-display:"Geist", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
   --f-body:"Geist", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
   --f-mono:"Geist Mono", ui-monospace, "SF Mono", Menlo, Consolas, monospace;
@@ -32,11 +32,11 @@
   --wrap:1480px;
 }
 @media (prefers-color-scheme: dark){ :root:not([data-theme="light"]){
-  --paper:#09090B; --panel:#131316; --ink:#EDEDF0; --ink-2:#A8A8B3; --ink-3:#85858F; --rule:#26262B; --band:#0E0E11; --c-rules:#00D2B9; --c-eco:#54C78E; --c-rec:#B392F0; --c-plan:#F0A660; --c-jc:#4CC3D1; --c-risk:#6CEEAD; --danger:#F27BA3;
+  --paper:#09090B; --panel:#131316; --ink:#EDEDF0; --ink-2:#A8A8B3; --ink-3:#90909A; --rule:#26262B; --band:#0E0E11; --c-rules:#00D2B9; --c-eco:#54C78E; --c-rec:#B392F0; --c-plan:#F0A660; --c-jc:#4CC3D1; --c-risk:#6CEEAD; --danger:#F27BA3;
   --grid:rgba(255,255,255,.026); --accent:#7391FF; --accent-ink:#09090B; --accent-soft:rgba(115,145,255,.12); --accent-mid:rgba(115,145,255,.28);
   --ok:#54C78E; --ok-soft:rgba(84,199,142,.14); --warn:#F0A660; --warn-soft:rgba(240,166,96,.14); color-scheme:dark }}
 :root[data-theme="dark"]{
-  --paper:#09090B; --panel:#131316; --ink:#EDEDF0; --ink-2:#A8A8B3; --ink-3:#85858F; --rule:#26262B; --band:#0E0E11; --c-rules:#00D2B9; --c-eco:#54C78E; --c-rec:#B392F0; --c-plan:#F0A660; --c-jc:#4CC3D1; --c-risk:#6CEEAD; --danger:#F27BA3;
+  --paper:#09090B; --panel:#131316; --ink:#EDEDF0; --ink-2:#A8A8B3; --ink-3:#90909A; --rule:#26262B; --band:#0E0E11; --c-rules:#00D2B9; --c-eco:#54C78E; --c-rec:#B392F0; --c-plan:#F0A660; --c-jc:#4CC3D1; --c-risk:#6CEEAD; --danger:#F27BA3;
   --grid:rgba(255,255,255,.026); --accent:#7391FF; --accent-ink:#09090B; --accent-soft:rgba(115,145,255,.12); --accent-mid:rgba(115,145,255,.28);
   --ok:#54C78E; --ok-soft:rgba(84,199,142,.14); --warn:#F0A660; --warn-soft:rgba(240,166,96,.14); color-scheme:dark }
 
@@ -190,7 +190,7 @@ h2{font-size:clamp(1.75rem,3.4vw,2.5rem);font-weight:600;margin-top:12px}
 .rail-steps button{position:relative;z-index:1;display:flex;flex-direction:column;align-items:center;gap:6px;width:100%;padding:0 1px;border:0;background:none;font:inherit;cursor:pointer}
 .rn{width:26px;height:26px;border-radius:50%;display:grid;place-items:center;font-size:11px;font-weight:700;background:var(--panel);border:2px solid var(--rule);color:var(--ink-3);transition:box-shadow .15s}
 .rail-steps .done .rn{background:var(--pf,var(--pc));border-color:var(--pf,var(--pc));color:var(--pon,var(--accent-ink))}
-.rail-steps .warn .rn{background:var(--warn);border-color:var(--warn);color:#fff}
+.rail-steps .warn .rn{background:var(--warn);border-color:var(--warn);color:var(--panel)}
 .rail-steps .run .rn{border-color:var(--pf,var(--pc));color:var(--pc);animation:pulse .8s infinite}
 .rl{font-size:10.5px;line-height:1.25;text-align:center;color:var(--ink-3)}
 .rail-steps .done .rl,.rail-steps .warn .rl,.rail-steps .run .rl{color:var(--ink-2)}
@@ -200,7 +200,7 @@ h2{font-size:clamp(1.75rem,3.4vw,2.5rem);font-weight:600;margin-top:12px}
 .rail-steps button:hover .rl{color:var(--ink)}
 .rail-detail{margin-top:12px;padding:10px 12px;min-height:66px;border:1px solid var(--rule);border-radius:10px;background:var(--paper);font-size:13px;line-height:1.45}
 .rail-detail.warn{border-color:var(--warn);background:var(--warn-soft)}
-.rd-k{display:block;font-family:var(--f-mono);font-size:10px;letter-spacing:.07em;text-transform:uppercase;color:var(--ink-3)}
+.rd-k{display:block;font-family:var(--f-mono);font-size:10px;letter-spacing:.07em;text-transform:uppercase;color:var(--ink-2)}
 .rail-detail b{display:block;margin-top:1px;font-weight:600;color:var(--ink)}
 .rail-detail p{margin:2px 0 0;color:var(--ink-2)}
 .rail-detail .c{display:none;margin-top:6px;font-family:var(--f-mono);font-size:11px;color:var(--ink-3);overflow-wrap:anywhere}
@@ -425,6 +425,16 @@ pre.code .cm{color:var(--ink-3)}
 .cmp .vsep span{position:relative;padding:3px 0;background:var(--paper);font-family:var(--f-mono);font-size:10px;letter-spacing:.06em;text-transform:uppercase;color:var(--ink-3)}
 .cmp .vd .vv{font-size:15px}
 .cmp .eco-why{grid-column:1/-1;margin:0;padding:10px 14px;border-top:1px solid var(--rule);font-size:13px;min-height:0}
+.dm{grid-column:1/-1;padding:12px 14px;border-top:1px solid var(--rule)}
+.dm .vk{font-family:var(--f-mono);font-size:10.5px;letter-spacing:.06em;text-transform:uppercase;color:var(--ink-3)}
+.dm ul{display:grid;gap:5px;margin:8px 0;padding:0;list-style:none;font-size:12.5px;color:var(--ink-2)}
+.dm li{display:grid;grid-template-columns:78px minmax(0,1fr) 36px;gap:10px;align-items:center}
+.dm li > .num{text-align:right}
+.dm li i{height:6px;border-radius:3px;background:color-mix(in srgb,var(--ink) 9%,transparent);overflow:hidden}
+.dm li b{display:block;height:100%;border-radius:3px;background:var(--ink-3);transition:width .4s ease}
+.dm .dm-top{color:var(--ink);font-weight:600}
+.dm .dm-top b{background:var(--pc)}
+.dm .vs{font-size:12.5px;color:var(--ink-2)}
 .cmp .eco-why.agree{background:var(--ok-soft);color:var(--ink)}
 .cmp .eco-why.diff{background:var(--warn-soft);color:var(--ink)}
 .cmp .eco-why b{color:inherit}
@@ -475,7 +485,7 @@ pre.code .cm{color:var(--ink-3)}
 .ip-action{left:-5px;top:17%;height:4.5%} .ip-vol1{left:-5px;top:25%;height:8%} .ip-vol2{left:-5px;top:35%;height:8%}
 .ip-power{right:-5px;top:27%;height:12%} .ip-cam{right:-5px;top:58%;height:7%}
 .ip-screen{position:relative;height:100%;border-radius:47px;overflow:hidden;display:flex;flex-direction:column;
-  --ink:#14181D;--ink-2:#525A64;--ink-3:#737B85;--rule:#E1E6E2;--paper:#FFFFFF;--panel:#FFFFFF;--ok:#1C7A4B;--ok-soft:rgba(28,122,75,.12);
+  --ink:#14181D;--ink-2:#525A64;--ink-3:#5F6771;--rule:#E1E6E2;--paper:#FFFFFF;--panel:#FFFFFF;--ok:#1C7A4B;--ok-soft:rgba(28,122,75,.12);
   --accent:#1C7A4B;--accent-soft:rgba(28,122,75,.1);--accent-mid:rgba(28,122,75,.24);--pf:#1C7A4B;--pon:#FFFFFF;--pc:#1C7A4B;
   background:#F4F7F5;color:var(--ink)}
 .ip-island{position:absolute;top:10px;left:50%;transform:translateX(-50%);width:33%;height:26px;border-radius:20px;background:#000;z-index:3}
@@ -551,7 +561,7 @@ pre.code .cm{color:var(--ink-3)}
 .app-board li.me{background:rgba(28,122,75,.08)}
 .app-board li.me .bn{color:#1C7A4B}
 .ip-tabs{flex:none;display:grid;grid-template-columns:repeat(3,1fr);background:rgba(255,255,255,.96);border-top:1px solid #E3E7E5;padding:7px 8px 22px}
-.ip-tab{position:relative;display:flex;flex-direction:column;align-items:center;gap:2px;border:0;background:none;padding:2px 0;font:inherit;font-size:10.5px;font-weight:500;color:#8A929B;cursor:pointer}
+.ip-tab{position:relative;display:flex;flex-direction:column;align-items:center;gap:2px;border:0;background:none;padding:2px 0;font:inherit;font-size:10.5px;font-weight:500;color:#68707A;cursor:pointer}
 .ip-tab[aria-selected="true"]{color:var(--pf)}
 .ip-tab.dot::after{content:"";position:absolute;top:1px;left:calc(50% + 7px);width:8px;height:8px;border-radius:50%;background:#E5484D;box-shadow:0 0 0 2px #fff}
 .ip-home{position:absolute;bottom:7px;left:50%;transform:translateX(-50%);width:36%;height:4px;border-radius:3px;background:#14181D;opacity:.85}
@@ -968,22 +978,29 @@ html:has(.demo[open]){overflow:hidden}
 
 /* ═════════ redesign: role lens, proof stats, stories, journey cards, badges, endorsements, ⌘K ═════════ */
 /* proof stats */
-.range{display:grid;grid-template-columns:auto minmax(0,1fr);gap:10px 24px;align-items:center;margin-top:44px;padding-top:18px;border-top:1px solid var(--rule)}
-.range-k{margin:0;font-family:var(--f-mono);font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--ink-3)}
-.ticker{display:grid;gap:10px;overflow:hidden;-webkit-mask-image:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent);mask-image:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent)}
-.tk-row{display:flex;width:max-content;animation:tk 60s linear infinite}
-.tk-row.r{animation-direction:reverse;animation-duration:70s}
-.ticker:hover .tk-row{animation-play-state:paused}
-.tk-track{display:flex;gap:10px;margin:0;padding:4px 10px 4px 0;list-style:none}
-.stk{flex:none;padding:7px 14px;border:1px solid var(--rule);border-radius:999px;background:var(--panel);color:var(--ink);font-size:var(--t-sm);font-weight:500;white-space:nowrap;box-shadow:0 1px 0 color-mix(in srgb,var(--ink) 10%,transparent),0 4px 10px -8px rgb(0 0 0 / .35);transform:rotate(-.7deg)}
-.stk:nth-child(even){transform:rotate(.6deg)}
-.stk:nth-child(3n){transform:rotate(-.4deg)}
-.stk.a{background:var(--ink);border-color:var(--ink);color:var(--paper)}
-@keyframes tk{to{transform:translateX(-50%)}}
-@media (max-width:620px){ .range{grid-template-columns:1fr;margin-top:32px} .stk{padding:6px 12px;font-size:13px} }
-@media (prefers-reduced-motion:reduce){ .tk-row{animation:none;width:auto} .tk-row .tk-track[aria-hidden]{display:none} .tk-track{flex-wrap:wrap} .ticker{-webkit-mask-image:none;mask-image:none} }
+.skills{margin-top:44px}
+.sk-k{margin:0 0 10px;font-family:var(--f-mono);font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--ink-3)}
+.sk-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));margin-top:12px;border:1px solid var(--rule);border-radius:16px;background:var(--panel);overflow:hidden}
+.sk{display:flex;flex-direction:column;padding:18px 18px 14px;border-left:1px solid var(--rule)}
+.sk:first-child{border-left:0}
+.sk-t{display:flex;align-items:center;gap:9px;margin:0;font-size:var(--t-md);font-weight:600;letter-spacing:-.01em}
+.sk-t svg{flex:none;color:var(--accent)}
+.sk ul,.sk-s ul{display:flex;flex-wrap:wrap;gap:6px;margin:14px 0 16px;padding:0;list-style:none}
+.sk li,.sk-s li{padding:4px 9px;border-radius:7px;background:color-mix(in srgb,var(--ink) 6%,transparent);font-size:13px;line-height:1.4;color:var(--ink)}
+.sk-go{margin-top:auto;padding:4px 0;font-family:var(--f-mono);font-size:11px;letter-spacing:.02em;color:var(--ink-2);text-decoration:none}
+.sk-go:hover{color:var(--accent);text-decoration:underline;text-underline-offset:3px}
+.sk-ai{padding:18px 18px 14px;border:1px solid var(--accent-mid);border-radius:16px;background:color-mix(in srgb,var(--accent) 5%,var(--panel))}
+.sk-ai-g{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:20px 24px;margin-top:14px}
+.sk-s{display:flex;flex-direction:column}
+.sk-s > p{margin:0;font-size:var(--t-sm);font-weight:600;color:var(--ink-2)}
+.sk-s ul{margin:9px 0 12px}
+.sk-s li{background:var(--panel);box-shadow:inset 0 0 0 1px var(--accent-mid)}
+@media (max-width:1000px){ .sk-ai-g{grid-template-columns:repeat(2,minmax(0,1fr))} }
+@media (max-width:760px){ .sk-grid{grid-template-columns:1fr} .sk{border-left:0} .sk + .sk{border-top:1px solid var(--rule)} }
+@media (max-width:560px){ .skills{margin-top:32px} .sk-ai{padding:14px 16px 8px} .sk-ai-g{grid-template-columns:1fr;gap:12px} .sk{padding:14px 16px 8px} .sk ul{margin:10px 0 6px} .sk-s ul{margin:8px 0 2px} .sk-go{padding:10px 0} }
 .stat.go{display:block;color:inherit;text-decoration:none;cursor:pointer;transition:background .2s ease}
 .stat.go .proof{display:inline-flex;align-items:center;gap:5px;margin-top:10px;font-family:var(--f-mono);font-size:11px;letter-spacing:.04em;color:var(--ink-3);opacity:1;transition:opacity .2s ease,gap .2s ease}
+@media (max-width:560px){ .stat.go .proof{display:inline-block} }
 .stat.go:hover .proof,.stat.go:focus-visible .proof{color:var(--accent);gap:9px}
 .stat.go:hover .v{color:var(--accent-hi,var(--accent))}
 .stat.go:focus-visible{outline:2px solid var(--accent);outline-offset:4px;border-radius:6px}
@@ -1007,6 +1024,7 @@ html:has(.demo[open]){overflow:hidden}
 .jrow-wrap{position:relative}
 .jrow{display:grid;align-items:start;grid-auto-flow:column;grid-auto-columns:minmax(260px,calc((100% - 48px)/4));gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;padding:4px 2px 16px;scrollbar-width:thin}
 .jcard{scroll-snap-align:start;display:flex;flex-direction:column;min-width:0;min-height:272px;border:1px solid var(--rule);border-radius:16px;background:var(--panel);overflow:hidden;text-align:left;color:inherit;font:inherit;padding:0;cursor:pointer;transition:transform .2s ease,box-shadow .2s ease,border-color .2s ease}
+@media (min-width:1200px){ .jcard{min-height:300px} }
 .jcard:hover{transform:translateY(-2px);border-color:color-mix(in srgb,var(--jc) 45%,var(--rule));box-shadow:0 14px 34px -22px color-mix(in srgb,var(--jc) 70%,transparent)}
 .jcard:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
 .jcard .jb{height:6px;background:var(--jc)}
@@ -1024,6 +1042,9 @@ html:has(.demo[open]){overflow:hidden}
 .jcard[aria-expanded="true"] ul{display:block}
 .jcard .more{margin-top:12px;font-family:var(--f-mono);font-size:11px;color:var(--accent)}
 .jcard[aria-expanded="true"] .more{display:none}
+@media (min-width:1200px){ .jrow{grid-auto-columns:minmax(230px,calc((100% - 64px)/5))}}
+.jarrows:not(:has(button:not(:disabled))){display:none}
+#demo-c{white-space:nowrap}
 .jarrows{display:flex;gap:6px;justify-content:flex-end;margin:-6px 0 10px}
 .jarrows button{width:36px;height:36px;display:grid;place-items:center;border:1px solid var(--rule);border-radius:50%;background:var(--panel);color:var(--ink);cursor:pointer}
 .jarrows button:hover{border-color:var(--ink-3)}
@@ -1041,70 +1062,19 @@ html:has(.demo[open]){overflow:hidden}
 .local{display:flex;align-items:center;gap:8px;margin-top:6px;font-family:var(--f-mono);font-size:11.5px;letter-spacing:.02em;color:var(--ink-3)}
 .local i{flex:none;width:8px;height:8px;border-radius:50%;background:var(--sky,#FFC56E);box-shadow:0 0 0 3px color-mix(in srgb,var(--sky,#FFC56E) 28%,transparent)}
 :root:not([data-brand]) .hero{background:radial-gradient(ellipse 60% 80% at 100% 0%,color-mix(in srgb,var(--sky,transparent) 16%,transparent),transparent 70%);transition:background 2s}
-.colo{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;padding-block:40px 8px}
+.colo{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;padding-block:40px 32px}
 .colo-card{padding:22px 24px;border:1px solid var(--rule);border-radius:16px;background:var(--panel)}
 .colo-card .small-h{margin-bottom:12px}
-.now,.built{margin:0;padding:0;font-size:var(--t-sm);line-height:1.5;color:var(--ink-2)}
-.now{list-style:none;display:grid;gap:10px}
-.now li{display:grid;grid-template-columns:84px minmax(0,1fr);gap:12px}
-.now b{font-family:var(--f-mono);font-size:11px;font-weight:500;letter-spacing:.06em;text-transform:uppercase;color:var(--ink-3);padding-top:2px}
+.nowl,.built{margin:0;padding:0;font-size:var(--t-sm);line-height:1.5;color:var(--ink-2)}
+.nowl{list-style:none;display:grid;gap:10px}
+.nowl li{display:grid;grid-template-columns:84px minmax(0,1fr);gap:12px}
+.nowl b{font-family:var(--f-mono);font-size:11px;font-weight:500;letter-spacing:.06em;text-transform:uppercase;color:var(--ink-3);padding-top:2px}
 .now-t{color:var(--ink-3)}
 .built{padding-left:20px;display:grid;gap:8px}
 .built li::marker{font-family:var(--f-mono);font-size:12px;color:var(--ink-3)}
 @media (max-width:820px){ .colo{grid-template-columns:1fr} }
 .foot{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;padding-block:22px 28px;font-size:12.5px;color:var(--ink-3);border-top:1px solid var(--rule)}
 .foot a{color:inherit;text-decoration:none}.foot a:hover{color:var(--ink)}
-
-/* ——— Netflix link (/netflix): their layout language on top of the Netflix colors ——— */
-:root[data-brand="netflix"]{--grid:transparent}
-:root[data-brand="netflix"] body{background:#141414}
-:root[data-brand="netflix"] .hero{background:radial-gradient(ellipse 70% 60% at 85% 0%,rgb(229 9 20 / .16),transparent 70%)}
-:root[data-brand="netflix"] h1,:root[data-brand="netflix"] h2,:root[data-brand="netflix"] h3{font-weight:700;letter-spacing:-.015em}
-:root[data-brand="netflix"] .btn:not(.primary){background:rgb(109 109 110 / .7);border-color:transparent;color:#fff}
-:root[data-brand="netflix"] .btn:not(.primary):hover{background:rgb(109 109 110 / .45)}
-:root[data-brand="netflix"] .tag b{color:#E50914}
-:root[data-brand="netflix"] .pgrid{display:grid;grid-template-columns:none;grid-auto-flow:column;grid-auto-columns:minmax(300px,31%);gap:10px;overflow-x:auto;overflow-y:visible;padding:14px 4px 22px;margin:-14px -4px 0;scroll-snap-type:x proximity;scrollbar-width:thin}
-:root[data-brand="netflix"] .pcard{scroll-snap-align:start;border:0;border-radius:4px;background:#181818;transform-origin:center}
-:root[data-brand="netflix"] .pcard:hover{transform:scale(1.04);z-index:2;box-shadow:0 18px 40px -12px rgb(0 0 0 / .8);border-color:transparent}
-:root[data-brand="netflix"] .pcard[data-p="rec"]{order:-1}
-:root[data-brand="netflix"] .pcard .wk{color:#E50914}
-@media (max-width:620px){ :root[data-brand="netflix"] .pgrid{grid-auto-columns:82%} }
-
-/* ——— mock streaming episode (Recognito on the Netflix link) ——— */
-.rec-tx .spk{margin-right:2px;font-family:var(--f-mono);font-size:10.5px;font-weight:600;letter-spacing:.08em;color:var(--ink-3)}
-.nx{position:absolute;inset:0;overflow:hidden;background:#000;color:#fff;font-family:"Netflix Sans","Helvetica Neue",Helvetica,Arial,sans-serif;cursor:pointer;user-select:none}
-.nx-s{position:absolute;inset:0;opacity:0;transition:opacity .6s ease}
-.nx-s.on{opacity:1}
-.nx-s svg{position:absolute;inset:0;width:100%;height:100%}
-.nx-tag{position:absolute;left:4%;top:6%;font:600 11px/1 ui-monospace,monospace;letter-spacing:.18em;color:rgb(255 255 255 / .72)}
-.nx-intro{display:grid;place-items:center;background:#000}
-.nx-rib{position:absolute;inset:0;display:flex;justify-content:center;gap:1.2%}
-.nx-rib i{width:2.2%;height:100%;background:linear-gradient(180deg,transparent,#E50914 40%,#B20710 60%,transparent);transform:scaleY(0);opacity:.9}
-.nx-intro.on .nx-rib i{animation:nx-rib 2.6s cubic-bezier(.2,.7,.2,1) forwards}
-.nx-intro.on.poster .nx-rib i{animation:none;transform:none;opacity:.45}
-.nx-intro.on.poster .nx-title{animation:none;opacity:1;letter-spacing:.28em;transform:translateY(-16%)}
-@keyframes nx-rib{0%{transform:scaleY(0)}35%{transform:scaleY(1)}75%{transform:scaleY(1);opacity:.9}100%{transform:scaleY(1);opacity:0}}
-.nx-title{position:relative;text-align:center;opacity:0}
-.nx-intro.on .nx-title{animation:nx-title 4.6s ease forwards}
-@keyframes nx-title{0%,40%{opacity:0;transform:scale(1.08);letter-spacing:.5em}70%,100%{opacity:1;transform:none;letter-spacing:.28em}}
-.nx-title b{display:block;font-size:clamp(22px,5.2vw,44px);font-weight:800;letter-spacing:inherit;text-shadow:0 0 24px rgb(229 9 20 / .7)}
-.nx-title small{display:block;margin-top:6px;font-size:11px;letter-spacing:.3em;color:rgb(255 255 255 / .6);text-transform:uppercase}
-.nx-sub{position:absolute;left:8%;right:8%;bottom:9%;text-align:center;font-size:clamp(13px,2.2vw,19px);font-weight:600;line-height:1.35;text-shadow:0 0 4px #000,0 2px 6px #000;pointer-events:none}
-.nx-sub em{font-style:normal;color:rgb(255 255 255 / .65);font-size:.8em;letter-spacing:.06em;margin-right:6px}
-.nx-ui{position:absolute;left:0;right:0;bottom:0;display:flex;align-items:center;gap:10px;padding:8px 12px;background:linear-gradient(transparent,rgb(0 0 0 / .7));font:500 11px/1 ui-monospace,monospace;color:rgb(255 255 255 / .8);opacity:0;transition:opacity .2s}
-.nx:hover .nx-ui,.nx.paused .nx-ui{opacity:1}
-.nx-ui .nx-time{margin-left:auto}
-.nx-big{position:absolute;left:50%;top:68%;width:64px;height:64px;margin:-32px 0 0 -32px;border-radius:50%;background:rgb(0 0 0 / .55);border:2px solid rgb(255 255 255 / .85);display:grid;place-items:center;transition:opacity .2s}
-.nx-big::after{content:"";margin-left:5px;border-style:solid;border-width:11px 0 11px 18px;border-color:transparent transparent transparent #fff}
-.nx:not(.paused) .nx-big{opacity:0}
-.nx-end{display:grid;place-items:center;text-align:center;background:radial-gradient(ellipse at center,#2a0306,#000 70%)}
-.nx-end b{display:block;font-size:clamp(16px,3vw,26px);font-weight:700}
-.nx-end small{display:block;margin-top:8px;font-size:12px;color:rgb(255 255 255 / .65)}
-.nx-door{transform-origin:50% 50%;transition:transform 2.4s cubic-bezier(.3,.7,.2,1)}
-.nx-door.open{transform:rotate(-110deg)}
-@media (max-width:620px){ .nx-big{width:42px;height:42px;margin:-21px 0 0 -21px;top:76%} .nx-big::after{margin-left:3px;border-width:7px 0 7px 12px} .nx-title small{font-size:9px} }
-@media (prefers-reduced-motion:reduce){ .nx-intro.on .nx-rib i,.nx-intro.on .nx-title{animation:none;opacity:1;transform:none} .nx-door{transition:none} }
-
 /* endorsements */
 .endorse{scroll-margin-top:84px;margin-top:56px}
 .e-row{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:14px;align-items:stretch}
@@ -1207,7 +1177,23 @@ html:has(.demo[open]){overflow:hidden}
       <a class="stat go" href="#eco" data-go="eco"><div class="v num">$200K+</div><div class="l">raised for the startup I co-founded</div><span class="proof">Try the Ecodrop app <span aria-hidden="true">→</span></span></a>
     </div>
   </div>
-  <div class="range" aria-labelledby="h-range"><p class="range-k" id="h-range">Skills</p><div class="ticker"><div class="tk-row l"><ul class="tk-track"><li class="stk a">Product taste</li><li class="stk">Customer discovery</li><li class="stk a">Pricing & packaging</li><li class="stk">Unit economics</li><li class="stk">Business models</li><li class="stk">Go-to-market</li><li class="stk">Prioritization</li><li class="stk">Experimentation</li><li class="stk">SQL & analytics</li><li class="stk">0 → 1</li><li class="stk">Spec writing</li></ul><ul class="tk-track" aria-hidden="true"><li class="stk a">Product taste</li><li class="stk">Customer discovery</li><li class="stk a">Pricing & packaging</li><li class="stk">Unit economics</li><li class="stk">Business models</li><li class="stk">Go-to-market</li><li class="stk">Prioritization</li><li class="stk">Experimentation</li><li class="stk">SQL & analytics</li><li class="stk">0 → 1</li><li class="stk">Spec writing</li></ul></div><div class="tk-row r"><ul class="tk-track"><li class="stk a">Prototyping in code</li><li class="stk a">Agentic workflows</li><li class="stk a">LLM evals</li><li class="stk">Human-in-the-loop design</li><li class="stk">Model selection & cost</li><li class="stk">Platform & APIs</li><li class="stk">Data modeling</li><li class="stk">Privacy & compliance</li><li class="stk">Mobile apps</li><li class="stk">Stakeholder alignment</li></ul><ul class="tk-track" aria-hidden="true"><li class="stk a">Prototyping in code</li><li class="stk a">Agentic workflows</li><li class="stk a">LLM evals</li><li class="stk">Human-in-the-loop design</li><li class="stk">Model selection & cost</li><li class="stk">Platform & APIs</li><li class="stk">Data modeling</li><li class="stk">Privacy & compliance</li><li class="stk">Mobile apps</li><li class="stk">Stakeholder alignment</li></ul></div></div></div>
+  <div class="skills" role="group" aria-labelledby="h-range">
+    <p class="sk-k" id="h-range">Skills</p>
+    <div class="sk-ai">
+      <p class="sk-t"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l2.2 6.8L21 12l-6.8 2.2L12 21l-2.2-6.8L3 12l6.8-2.2z"/></svg>AI</p>
+      <div class="sk-ai-g">
+        <div class="sk-s"><p>Agents</p><ul><li>Agentic workflows</li><li>Persistent agents</li><li>Multi-agent orchestration</li><li>Human-in-the-loop design</li></ul><a class="sk-go" href="#jc" data-go="jc">See it: Materials buying agent <span aria-hidden="true">→</span></a></div>
+        <div class="sk-s"><p>Context and tools</p><ul><li>Context engineering</li><li>Agent skills</li><li>MCP &amp; tool use</li><li>Prototyping in code</li></ul><a class="sk-go" href="#method" data-go="method">See it: How I build with agents <span aria-hidden="true">→</span></a></div>
+        <div class="sk-s"><p>Models</p><ul><li>Computer vision</li><li>Multimodal LLMs</li><li>Decision models</li><li>Model selection &amp; cost</li></ul><a class="sk-go" href="#eco" data-go="eco" data-m="dm">See it: Ecodrop scan, rebuilt <span aria-hidden="true">→</span></a></div>
+        <div class="sk-s"><p>Quality</p><ul><li>LLM evals</li><li>Guardrails</li><li>Computer-use testing</li></ul><a class="sk-go" href="#rules" data-go="rules">See it: Rules engine tests <span aria-hidden="true">→</span></a></div>
+      </div>
+    </div>
+    <div class="sk-grid">
+      <div class="sk"><p class="sk-t"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19V5M4 19h16M8 15l4-5 3 3 5-7"/></svg>Strategy</p><ul><li>Product taste</li><li>Pricing &amp; packaging</li><li>Unit economics</li><li>Business models</li><li>Go-to-market</li></ul><a class="sk-go" href="#journey" data-go="journey">See it: Results by role <span aria-hidden="true">→</span></a></div>
+      <div class="sk"><p class="sk-t"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="6"/><path d="M20 20l-4.5-4.5"/></svg>Discovery and delivery</p><ul><li>Customer discovery</li><li>Prioritization</li><li>Experimentation</li><li>Spec writing</li><li>0 → 1</li><li>Mobile apps</li><li>Stakeholder alignment</li></ul><a class="sk-go" href="#eco" data-go="eco">See it: Ecodrop app <span aria-hidden="true">→</span></a></div>
+      <div class="sk"><p class="sk-t"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l8 4.5-8 4.5-8-4.5zM4 12l8 4.5 8-4.5M4 16.5L12 21l8-4.5"/></svg>Platform and data</p><ul><li>Platform &amp; APIs</li><li>Data modeling</li><li>SQL &amp; analytics</li><li>Privacy &amp; compliance</li></ul><a class="sk-go" href="#risk" data-go="risk">See it: Privacy assessments <span aria-hidden="true">→</span></a></div>
+    </div>
+  </div>
 </section>
 
 <!-- ═══════════ WORK ═══════════ -->
@@ -1233,7 +1219,7 @@ html:has(.demo[open]){overflow:hidden}
     </a>
     <a class="pcard" href="#rec" data-p="rec" style="--pc:var(--c-rec)">
       <div class="pv"><svg viewBox="0 0 320 168" preserveAspectRatio="xMidYMid slice" aria-hidden="true" focusable="false"><defs><clipPath id="pv-rec"><rect x="28" y="18" width="264" height="112" rx="8"/></clipPath></defs><g clip-path="url(#pv-rec)"><rect class="h" x="28" y="18" width="264" height="112"/><image href="https://i.ytimg.com/vi/LCEmiRjPEtQ/mqdefault.jpg" x="28" y="18" width="264" height="112" preserveAspectRatio="xMidYMid slice"/></g><rect class="w" x="40" y="30" width="114" height="22" rx="11"/><circle class="ka" cx="54" cy="40" r="4.5"/><path class="ka" d="M57.5 43.5l3.5 3.5"/><text class="ta" x="68" y="44.5">agents</text><circle cx="160" cy="76" r="15" fill="rgb(0 0 0 / .45)"/><path d="M155 68.5v15l12-7.5z" fill="#fff"/><rect class="l" x="28" y="146" width="264" height="4" rx="2"/><rect class="a" x="28" y="146" width="96" height="4" rx="2"/><rect class="a" x="74" y="140" width="3" height="16" rx="1.5"/><rect class="a" x="152" y="140" width="3" height="16" rx="1.5"/><rect class="a" x="236" y="140" width="3" height="16" rx="1.5"/></svg></div>
-      <div class="pc-t"><span class="wk">Speech search · Built 2020, pre-LLM</span><span class="wn">Recognito</span><span class="wo">Jump to the second a word is said</span></div>
+      <div class="pc-t"><span class="wk">Speech search · Built 2020, pre-ChatGPT</span><span class="wn">Recognito</span><span class="wo">Jump to the second a word is said</span></div>
     </a>
     <a class="pcard" href="#plan" data-p="plan" style="--pc:var(--c-plan)">
       <div class="pv"><svg viewBox="0 0 320 168" preserveAspectRatio="xMidYMid slice" aria-hidden="true" focusable="false"><rect class="s" x="40" y="20" width="110" height="80"/><path class="wall" d="M40 20h240v160H40zM150 20v52M150 88v12M40 100h110M170 100h40M210 100v80"/><path class="kl" d="M150 72a16 16 0 0 1 16 16" /><path class="ka" d="M50 88h90M50 84v8M140 84v8"/><text class="ta" x="95" y="56" text-anchor="middle">Living</text><text class="tx" x="95" y="70" text-anchor="middle">14′ × 12′</text><text class="tx" x="215" y="62" text-anchor="middle">Kitchen</text><text class="tx" x="125" y="140" text-anchor="middle">Bed 1</text><circle class="d" cx="245" cy="132" r="10"/><text class="on2" x="245" y="136" text-anchor="middle">?</text><text class="tx" x="245" y="158" text-anchor="middle">Bath</text></svg></div>
@@ -1325,8 +1311,8 @@ html:has(.demo[open]){overflow:hidden}
   <!-- Ecodrop -->
   <article class="build" aria-labelledby="h-eco">
     <div class="build-head">
-      <div><h3 id="h-eco">Ecodrop App</h3><p>The recycling startup I co-founded. Scan an item to see how the computer vision we shipped compares with a rebuild on a multimodal LLM.</p></div>
-      <div class="meta"><span class="chip a">computer vision</span><span class="chip">React Native</span><span class="chip">Techstars · AWS</span><span class="chip">gamification</span></div>
+      <div><h3 id="h-eco">Ecodrop App</h3><p>The recycling startup I co-founded. Scan an item to compare the computer vision we shipped with how I'd build it today: a multimodal LLM reads the photo and a decision model makes the call.</p></div>
+      <div class="meta"><span class="chip a">computer vision</span><span class="chip a">decision model</span><span class="chip">React Native</span><span class="chip">Techstars · AWS</span><span class="chip">gamification</span></div>
     </div>
     <dl class="brief">
       <div><dt>Who it's for</dt><dd>University students and staff, plus local merchants who fund the rewards</dd></div>
@@ -1382,6 +1368,7 @@ html:has(.demo[open]){overflow:hidden}
               <div class="vd" id="vd-then"></div>
               <div class="vsep" aria-hidden="true"><span>vs</span></div>
               <div class="vd" id="vd-now"></div>
+              <div class="dm" id="vd-dm"></div>
               <p class="eco-why" id="eco-why"></p>
             </div>
           </div>
@@ -1389,7 +1376,7 @@ html:has(.demo[open]){overflow:hidden}
       </div>
       <div class="pane">
         <div class="toolbar"><p class="small-h" style="margin:0">Trace</p>
-          <div class="seg" id="eco-mode" role="group" aria-label="Which pipeline to trace" style="margin:0"><button type="button" aria-pressed="true" data-m="then">Computer vision</button><button type="button" aria-pressed="false" data-m="now">Multimodal LLM</button></div>
+          <div class="seg" id="eco-mode" role="group" aria-label="Which pipeline to trace" style="margin:0"><button type="button" aria-pressed="true" data-m="then">Computer vision</button><button type="button" aria-pressed="false" data-m="now">Multimodal LLM</button><button type="button" aria-pressed="false" data-m="dm">+ Decision model</button></div>
         </div>
         <div class="trace" id="eco-trace"></div>
         <p class="small-h">Rewards · <span class="mono num" id="eco-pts">140</span> points</p>
@@ -1403,7 +1390,7 @@ html:has(.demo[open]){overflow:hidden}
   <!-- Recognito -->
   <article class="build" aria-labelledby="h-rec">
     <div class="build-head">
-      <div><h3 id="h-rec">Recognito</h3><p>A side project I built in 2020, before LLMs: search a video for the moment a word is spoken, then jump to it. The original transcribed video with recurrent neural networks. Here it runs on a four-minute clip of Andrej Karpathy on building software for AI agents: llms.txt, docs in Markdown and the Model Context Protocol (MCP).</p></div>
+      <div><h3 id="h-rec">Recognito</h3><p>A side project I built in 2020, before ChatGPT: search a video for the moment a word is spoken, then jump to it. The original transcribed video with recurrent neural networks. Here it runs on a four-minute clip of Andrej Karpathy on building software for AI agents: llms.txt, docs in Markdown and the Model Context Protocol (MCP).</p></div>
       <div class="meta"><span class="chip a">speech alignment</span><span class="chip a">search</span><span class="chip">browser extension</span></div>
     </div>
     <dl class="brief">
@@ -1542,7 +1529,7 @@ html:has(.demo[open]){overflow:hidden}
       <div class="hx-out" aria-label="Then it goes live"><span aria-hidden="true">✓</span>Live</div>
     </div>
     <div class="mx-foot">
-      <p><b>Also part of the setup:</b> saved instructions agents can reuse (skills), the smallest model that handles each step well, and hosted platforms for long-running tasks.</p>
+      <p><b>Also part of the setup:</b> saved instructions agents can reuse (skills), the smallest model that handles each step well, and hosted platforms for long-running tasks. I also follow persistent agents, which keep working between sessions: Duet, Muse and dots.</p>
       <button class="btn mx-try" type="button" data-go="rules">Try the rules engine <span aria-hidden="true">→</span></button>
     </div>
   </div>
@@ -1582,7 +1569,7 @@ html:has(.demo[open]){overflow:hidden}
 <section class="wrap colo" aria-label="Now, and how this site is built">
   <div class="colo-card">
     <p class="small-h">Now</p>
-    <ul class="now">
+    <ul class="nowl">
       <li><b>Work</b><span>Senior PM on Zuora's Platform Foundations team, bringing AI agents into the billing platform</span></li>
       <li><b>Building</b><span>The live demos on this site, each based on work I shipped</span></li>
       <li><b>Based</b><span>Atlanta, Georgia<span class="now-t" id="now-t"></span></span></li>
@@ -2103,21 +2090,21 @@ document.addEventListener('click', e => {
   const img = (d, alt) => `<img src="media/eco/${F[d.k]}.webp" alt="${alt ? esc(d.n) : ''}" decoding="async">`;
   const D = [
     {k:'bottle', n:'Plastic bottle', labels:[['Bottle',.98],['Plastic bottle',.96],['Water bottle',.93],['Plastic',.91]], mat:'Plastic', prod:'plastic bottle',
-      now:{item:'PET water bottle', mat:'Plastic #1', v:'yes', prep:'Empty it and leave the cap on.', c:.97}},
+      now:{item:'PET water bottle', mat:'Plastic #1', v:'yes', prep:'Empty it and leave the cap on.', c:.97, p:[.97,.02,.01]}},
     {k:'can', n:'Soda can', labels:[['Beverage can',.97],['Tin can',.93],['Aluminum can',.92],['Metal',.88]], mat:'Metal', prod:'soda can',
-      now:{item:'Aluminum soda can', mat:'Aluminum', v:'yes', prep:'Empty it. No need to crush it.', c:.98}},
+      now:{item:'Aluminum soda can', mat:'Aluminum', v:'yes', prep:'Empty it. No need to crush it.', c:.98, p:[.98,.01,.01]}},
     {k:'pizza', n:'Pizza box', labels:[['Pizza box',.95],['Cardboard',.92],['Box',.90],['Carton',.86]], mat:'Cardboard', prod:'cardboard box',
-      now:{item:'Pizza box, grease on the base', mat:'Corrugated cardboard', v:'part', prep:'Tear off the clean lid and recycle it. The greasy base goes in the trash.', c:.88}},
+      now:{item:'Pizza box, grease on the base', mat:'Corrugated cardboard', v:'part', prep:'Tear off the clean lid and recycle it. The greasy base goes in the trash.', c:.88, p:[.05,.88,.07], ask:'Is the bottom greasy?'}},
     {k:'box', n:'Shipping box', labels:[['Cardboard',.97],['Box',.95],['Shipping box',.93],['Carton',.88]], mat:'Cardboard', prod:'cardboard box',
-      now:{item:'Corrugated shipping box', mat:'Cardboard', v:'yes', prep:'Flatten it. Tape can stay on.', c:.98}},
+      now:{item:'Corrugated shipping box', mat:'Cardboard', v:'yes', prep:'Flatten it. Tape can stay on.', c:.98, p:[.98,.01,.01]}},
     {k:'glass', n:'Glass bottle', labels:[['Glass bottle',.97],['Bottle',.95],['Glass',.90],['Drinkware',.79]], mat:'Glass', prod:null,
-      now:{item:'Glass bottle', mat:'Glass', v:'no', prep:"This program doesn't take glass. Take it to a glass drop-off.", c:.96}},
+      now:{item:'Glass bottle', mat:'Glass', v:'no', prep:"This program doesn't take glass. Take it to a glass drop-off.", c:.96, p:[.02,.02,.96]}},
     {k:'lid', n:'Coffee cup lid', labels:[['Lid',.94],['Plastic',.90],['Cup',.83],['Drinkware',.78]], mat:'Plastic', prod:'plastic cup',
-      now:{item:'Black coffee-cup lid', mat:'Polystyrene #6', v:'no', prep:'Most curbside programs reject #6 plastic. It goes in the trash.', c:.84}},
+      now:{item:'Black coffee-cup lid', mat:'Polystyrene #6', v:'no', prep:'Most curbside programs reject #6 plastic. It goes in the trash.', c:.84, p:[.12,.04,.84], ask:'Is there a 6 on the lid?'}},
     {k:'jug', n:'Milk jug', labels:[['Milk jug',.95],['Plastic bottle',.92],['Jug',.90],['Plastic',.89]], mat:'Plastic', prod:'milk jug',
-      now:{item:'HDPE milk jug', mat:'Plastic #2', v:'yes', prep:'Rinse it and leave the cap on.', c:.97}},
+      now:{item:'HDPE milk jug', mat:'Plastic #2', v:'yes', prep:'Rinse it and leave the cap on.', c:.97, p:[.97,.02,.01]}},
     {k:'paper', n:'Newspaper', labels:[['Newspaper',.96],['Paper',.94],['Publication',.88],['Text',.77]], mat:'Paper', prod:'paper newspaper',
-      now:{item:'Newspaper', mat:'Paper', v:'yes', prep:'Keep it dry. No bag needed.', c:.99}},
+      now:{item:'Newspaper', mat:'Paper', v:'yes', prep:'Keep it dry. No bag needed.', c:.99, p:[.99,.01,0]}},
   ];
   const TIERS = [[150,'5% off'],[300,'10% off coupon'],[600,'15–20% off or $5 off'],[1000,'30–40% off'],[1300,'50% off or a free item']];
   let pts = 140, cur = 2, mode = 'then';
@@ -2131,6 +2118,9 @@ document.addEventListener('click', e => {
     const v = d.now.v, p = v === 'no' ? 0 : 10;
     n.className = 'vd ' + v;
     n.innerHTML = `<div class="vk">Multimodal LLM</div><div class="vv"><span>${VL[v]}</span><span class="vp">+${p}</span></div><div class="vs">${esc(d.now.prep)}</div>`;
+    const OPT = ['Accept', 'Accept part', 'Reject'], top = d.now.p.indexOf(Math.max(...d.now.p));
+    $('#vd-dm').innerHTML = `<div class="vk">Decision model</div><ul>${OPT.map((o, i) => `<li${i === top ? ' class="dm-top"' : ''}><span>${o}</span><i><b style="width:${d.now.p[i] * 100}%"></b></i><span class="num">${Math.round(d.now.p[i] * 100)}%</span></li>`).join('')}</ul>`
+      + `<div class="vs">${d.now.ask ? `Under 90%, so the app asks: “${esc(d.now.ask)}”` : 'Over 90%, so the app doesn’t need to ask.'}</div>`;
     const why = $('#eco-why');
     why.className = 'eco-why ' + (v === 'yes' ? 'agree' : 'diff');
     why.innerHTML = v === 'yes' ? '<b>Both accept it.</b> The LLM adds the prep step.'
@@ -2146,12 +2136,17 @@ document.addEventListener('click', e => {
       ['Material', `Matched “${d.mat}” on the materials list`, 'split labels into words → MaterialList'],
       ['Product', `User confirmed “${d.prod || d.n.toLowerCase()}”`, 'recyclableItems[material]'],
       ['Points', bad ? '+10 points for an item the program shouldn’t accept' : '+10 points', 'deposits.add(10)', bad],
-    ] : [
+    ] : mode === 'now' ? [
       ['Photo', 'Took the photo and sent it as an image', 'camera.capture()'],
       ['Rules', 'Loaded the program’s rules: paper, cardboard, plastic #1–2, aluminum and steel', 'context: program_rules'],
-      ['Classify', `${d.now.item}. ${d.now.mat}. ${Math.round(d.now.c*100)}% confident.`, `model.classify(image, rules) → { accepted: "${d.now.v}", confidence: ${d.now.c} }`],
-      ['Check', d.now.c < .9 ? 'Not sure enough, so it shows the photo and asks the user first' : 'Confident enough to skip asking', 'if confidence < 0.90 → ask'],
+      ['Classify', `${d.now.item}. ${d.now.mat}. ${VL[d.now.v]}.`, `llm.classify(image, rules) → "${d.now.v}"`],
       ['Points', `+${pts} points. ${d.now.prep}`, `deposits.add(${pts})`],
+    ] : [
+      ['Photo', 'Took the photo and sent it as an image', 'camera.capture()'],
+      ['Describe', `The LLM turned the photo into facts: ${d.now.item}. ${d.now.mat}.`, 'llm.describe(image) → { item, material, condition }'],
+      ['Decide', `The decision model scored three set answers: accept ${Math.round(d.now.p[0] * 100)}%, accept part ${Math.round(d.now.p[1] * 100)}%, reject ${Math.round(d.now.p[2] * 100)}%`, 'decide(facts, program_rules, ["accept", "part", "reject"])'],
+      ['Check', d.now.ask ? `Under 90%, so it asks the user: “${d.now.ask}”` : 'Over 90%, so it skips the question', 'if top < 0.90 → ask'],
+      ['Points', `${d.now.ask ? 'The user said yes. ' : ''}+${pts} points. ${d.now.prep}`, `deposits.add(${pts})`],
     ];
     rail($('#eco-trace'), rows.map(([t,o,c,w]) => ({t, o, c, st: w ? 'warn' : 'done'})), mode === 'then' ? (bad ? 4 : 2) : 2);
   }
@@ -2169,7 +2164,7 @@ document.addEventListener('click', e => {
     const cv = mode === 'then', v = cv ? 'yes' : d.now.v, gain = cv || v !== 'no' ? 10 : 0;
     $('#eco-res').innerHTML = `<div class="res-row"><span class="res-ic ${v}"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round">${RI[v]}</svg></span>`
       + `<div class="res-t"><b>${RT[v]}</b><span>${esc(cv ? d.n + ' · ' + d.mat : d.now.item)}</span></div><span class="res-pts${gain ? '' : ' zero'}">+${gain} pts</span></div>`
-      + `<p class="res-tip">${cv ? '' : esc(d.now.prep)}</p>`;
+      + `<p class="res-tip">${cv ? '' : (mode === 'dm' && d.now.ask ? `<b>${esc(d.now.ask)}</b> You said yes.<br>` : '') + esc(d.now.prep)}</p>`;
     return gain;
   }
   function show(i, scan) {
@@ -2230,13 +2225,9 @@ document.addEventListener('click', e => {
 /* ───── recognito ───── */
 {
   // [cueStart, cueEnd, [[word, start, end], ...]]
-  let CUES = [[2014.9,2019.52,[["So",2014.9,2015.05],["I",2015.05,2015.15],["think",2015.15,2015.45],["the",2015.45,2015.66],["last",2015.66,2015.91],["part",2015.91,2016.16],["of",2016.16,2016.42],["my",2016.42,2016.68],["talk",2016.68,2017.11],["therefore",2017.11,2017.97],["focuses",2017.97,2018.66],["on",2018.66,2018.92],["can",2018.92,2019.26],["we",2019.26,2019.52]]],[2019.52,2024.24,[["just",2019.52,2019.8],["build",2019.8,2020.13],["for",2020.13,2020.35],["agents?",2020.35,2020.79],["I",2020.79,2020.9],["don't",2020.9,2021.24],["want",2021.24,2021.51],["to",2021.51,2021.68],["do",2021.68,2021.87],["this",2021.87,2022.19],["work.",2022.19,2022.58],["Can",2022.58,2022.83],["agents",2022.83,2023.28],["do",2023.28,2023.47],["this?",2023.47,2023.86],["Thank",2023.86,2024.24]]],[2024.24,2028.64,[["you.",2024.24,2026.32],["Okay.",2026.32,2026.72],["So",2026.72,2026.92],["roughly",2026.92,2027.45],["speaking,",2027.45,2028.11],["I",2028.11,2028.24],["think",2028.24,2028.64]]],[2028.64,2033.12,[["there's",2028.64,2029.1],["a",2029.1,2029.21],["new",2029.21,2029.44],["category",2029.44,2029.96],["of",2029.96,2030.13],["consumer",2030.13,2030.65],["and",2030.65,2030.88],["manipulator",2030.88,2031.57],["of",2031.57,2031.74],["digital",2031.74,2032.2],["information.",2032.2,2032.95],["It",2032.95,2033.12]]],[2033.12,2037.52,[["used",2033.12,2033.42],["to",2033.42,2033.6],["be",2033.6,2033.77],["just",2033.77,2034.07],["humans",2034.07,2034.49],["through",2034.49,2034.96],["GUIs",2034.96,2035.26],["or",2035.26,2035.44],["computers",2035.44,2035.96],["through",2035.96,2036.38],["APIs.",2036.38,2036.69],["And",2036.69,2036.9],["now",2036.9,2037.1],["we",2037.1,2037.26],["have",2037.26,2037.52]]],[2037.52,2042.8,[["a",2037.52,2037.66],["completely",2037.66,2038.45],["new",2038.45,2038.74],["thing",2038.74,2039.17],["and",2039.17,2039.45],["agents",2039.45,2039.95],["are",2039.95,2040.24],["they're",2040.24,2040.73],["computers",2040.73,2041.34],["but",2041.34,2041.58],["they",2041.58,2041.89],["are",2041.89,2042.13],["human-like",2042.13,2042.8]]],[2042.8,2045.6,[["kind",2042.8,2043.0],["of",2043.0,2043.13],["right",2043.13,2043.37],["they're",2043.37,2043.7],["people",2043.7,2043.99],["spirits",2043.99,2044.32],["there's",2044.32,2044.58],["people",2044.58,2044.81],["spirits",2044.81,2045.07],["on",2045.07,2045.17],["the",2045.17,2045.3],["internet",2045.3,2045.6]]],[2045.6,2048.32,[["and",2045.6,2045.73],["they",2045.73,2045.89],["need",2045.89,2046.05],["to",2046.05,2046.14],["interact",2046.14,2046.43],["with",2046.43,2046.59],["our",2046.59,2046.72],["software",2046.72,2047.12],["infrastructure",2047.12,2047.79],["like",2047.79,2048.01],["can",2048.01,2048.19],["we",2048.19,2048.32]]],[2048.32,2052.96,[["build",2048.32,2048.66],["for",2048.66,2048.89],["them",2048.89,2049.17],["it's",2049.17,2049.45],["a",2049.45,2049.56],["new",2049.56,2049.79],["thing",2049.79,2050.13],["so",2050.13,2050.3],["as",2050.3,2050.47],["an",2050.47,2050.64],["example",2050.64,2051.1],["you",2051.1,2051.34],["can",2051.34,2051.57],["have",2051.57,2051.86],["robots.txt",2051.86,2052.5],["on",2052.5,2052.67],["your",2052.67,2052.96]]],[2052.96,2058.32,[["domain",2052.96,2053.38],["and",2053.38,2053.62],["you",2053.62,2053.86],["can",2053.86,2054.1],["instruct",2054.1,2054.64],["or",2054.64,2054.82],["like",2054.82,2055.12],["advise",2055.12,2055.8],["I",2055.8,2055.99],["suppose",2055.99,2056.77],["web",2056.77,2057.16],["crawlers",2057.16,2058.03],["on",2058.03,2058.32]]],[2058.32,2061.52,[["how",2058.32,2058.48],["to",2058.48,2058.61],["behave",2058.61,2058.89],["on",2058.89,2059.02],["your",2059.02,2059.22],["website",2059.22,2059.55],["in",2059.55,2059.67],["the",2059.67,2059.84],["same",2059.84,2060.07],["way",2060.07,2060.25],["you",2060.25,2060.43],["can",2060.43,2060.61],["have",2060.61,2060.84],["maybe",2060.84,2061.11],["llms.txt",2061.11,2061.52]]],[2061.52,2065.68,[["file",2061.52,2061.77],["which",2061.77,2062.07],["is",2062.07,2062.22],["just",2062.22,2062.46],["a",2062.46,2062.56],["simple",2062.56,2062.91],["Markdown",2062.91,2063.36],["that's",2063.36,2063.76],["telling",2063.76,2064.23],["LLMs",2064.23,2064.52],["what",2064.52,2064.81],["this",2064.81,2065.1],["domain",2065.1,2065.5],["is",2065.5,2065.68]]],[2065.68,2070.56,[["about",2065.68,2066.09],["and",2066.09,2066.36],["this",2066.36,2066.71],["is",2066.71,2066.91],["very",2066.91,2067.26],["readable",2067.26,2067.87],["to",2067.87,2068.08],["an",2068.08,2068.28],["LLM.",2068.28,2068.62],["If",2068.62,2068.82],["it",2068.82,2069.02],["had",2069.02,2069.29],["to",2069.29,2069.49],["instead",2069.49,2070.02],["get",2070.02,2070.29],["the",2070.29,2070.56]]],[2070.56,2073.84,[["HTML",2070.56,2070.81],["of",2070.81,2070.95],["your",2070.95,2071.2],["web",2071.2,2071.4],["page",2071.4,2071.64],["and",2071.64,2071.84],["try",2071.84,2072.04],["to",2072.04,2072.18],["parse",2072.18,2072.48],["it,",2072.48,2072.64],["this",2072.64,2072.85],["is",2072.85,2072.97],["very",2072.97,2073.18],["error-prone",2073.18,2073.67],["and",2073.67,2073.84]]],[2073.84,2076.8,[["difficult",2073.84,2074.3],["and",2074.3,2074.48],["will",2074.48,2074.71],["screw",2074.71,2074.99],["it",2074.99,2075.13],["up",2075.13,2075.26],["and",2075.26,2075.45],["it's",2075.45,2075.68],["not",2075.68,2075.81],["going",2075.81,2076.01],["to",2076.01,2076.11],["work.",2076.11,2076.31],["So",2076.31,2076.4],["we",2076.4,2076.5],["can",2076.5,2076.64],["just",2076.64,2076.8]]],[2076.8,2081.28,[["directly",2076.8,2077.18],["speak",2077.18,2077.43],["to",2077.43,2077.56],["the",2077.56,2077.73],["LLM.",2077.73,2077.94],["It's",2077.94,2078.15],["worth",2078.15,2078.4],["it.",2078.4,2078.7],["a",2078.7,2078.85],["huge",2078.85,2079.23],["amount",2079.23,2079.76],["of",2079.76,2079.99],["documentation",2079.99,2081.05],["is",2081.05,2081.28]]],[2081.28,2085.6,[["currently",2081.28,2081.67],["written",2081.67,2081.98],["for",2081.98,2082.14],["people.",2082.14,2082.45],["So",2082.45,2082.56],["you",2082.56,2082.72],["will",2082.72,2083.08],["see",2083.08,2083.37],["things",2083.37,2083.87],["like",2083.87,2084.23],["lists",2084.23,2084.66],["and",2084.66,2084.95],["bold",2084.95,2085.31],["and",2085.31,2085.6]]],[2085.6,2091.2,[["pictures",2085.6,2086.17],["and",2086.17,2086.43],["this",2086.43,2086.74],["is",2086.74,2086.93],["not",2086.93,2087.19],["directly",2087.19,2087.76],["accessible",2087.76,2088.73],["by",2088.73,2088.99],["an",2088.99,2089.26],["LLM.",2089.26,2089.7],["So",2089.7,2089.97],["I",2089.97,2090.14],["see",2090.14,2090.49],["some",2090.49,2090.94],["of",2090.94,2091.2]]],[2091.2,2094.88,[["the",2091.2,2091.36],["services",2091.36,2091.71],["now",2091.71,2091.86],["are",2091.86,2092.02],["transitioning",2092.02,2092.57],["a",2092.57,2092.64],["lot",2092.64,2092.8],["of",2092.8,2092.97],["their",2092.97,2093.31],["docs",2093.31,2093.59],["to",2093.59,2093.76],["be",2093.76,2093.92],["specifically",2093.92,2094.65],["for",2094.65,2094.88]]],[2094.88,2099.44,[["LLMs.",2094.88,2095.27],["So",2095.27,2095.47],["Vercel",2095.47,2095.93],["and",2095.93,2096.19],["Stripe",2096.19,2096.65],["as",2096.65,2096.84],["an",2096.84,2097.04],["example",2097.04,2097.52],["are",2097.52,2097.76],["early",2097.76,2098.12],["movers",2098.12,2098.54],["here",2098.54,2098.84],["but",2098.84,2099.08],["there",2099.08,2099.44]]],[2099.44,2104.16,[["are",2099.44,2099.7],["a",2099.7,2099.83],["few",2099.83,2100.09],["more",2100.09,2100.42],["that",2100.42,2100.75],["I've",2100.75,2101.07],["seen",2101.07,2101.4],["already",2101.4,2101.92],["and",2101.92,2102.16],["they",2102.16,2102.45],["offer",2102.45,2102.8],["their",2102.8,2103.16],["documentation",2103.16,2103.98],["in",2103.98,2104.16]]],[2104.16,2110.08,[["Markdown.",2104.16,2104.77],["Markdown",2104.77,2105.32],["is",2105.32,2105.5],["super",2105.5,2105.87],["easy",2105.87,2106.17],["for",2106.17,2106.42],["LLMs",2106.42,2106.72],["to",2106.72,2107.0],["understand.",2107.0,2108.12],["This",2108.12,2108.59],["is",2108.59,2108.87],["great.",2108.87,2109.52],["maybe",2109.52,2110.08]]],[2110.08,2114.08,[["one",2110.08,2110.41],["simple",2110.41,2110.99],["example",2110.99,2111.66],["from",2111.66,2112.07],["my",2112.07,2112.32],["experience",2112.32,2112.83],["as",2112.83,2112.97],["well.",2112.97,2113.25],["Maybe",2113.25,2113.52],["some",2113.52,2113.75],["of",2113.75,2113.89],["you",2113.89,2114.08]]],[2114.08,2118.6,[["know",2114.08,2114.36],["3Blue1Brown.",2114.36,2115.09],["He",2115.09,2115.26],["makes",2115.26,2115.6],["beautiful",2115.6,2116.37],["animation",2116.37,2117.14],["videos",2117.14,2117.68],["on",2117.68,2117.91],["YouTube.",2117.91,2118.6]]],[2123.2,2127.44,[["Yeah,",2123.2,2123.49],["I",2123.49,2123.59],["love",2123.59,2123.83],["this",2123.83,2124.07],["library.",2124.07,2124.51],["So",2124.51,2124.65],["that",2124.65,2124.89],["he",2124.89,2125.04],["wrote",2125.04,2125.44],["Manim",2125.44,2125.84],["and",2125.84,2126.11],["I",2126.11,2126.24],["wanted",2126.24,2126.71],["to",2126.71,2126.91],["make",2126.91,2127.24],["my",2127.24,2127.44]]],[2127.44,2132.64,[["own",2127.44,2127.85],["and",2127.85,2128.25],["there's",2128.25,2129.06],["extensive",2129.06,2130.08],["documentations",2130.08,2131.06],["on",2131.06,2131.26],["how",2131.26,2131.52],["to",2131.52,2131.72],["use",2131.72,2131.98],["Manim",2131.98,2132.38],["and",2132.38,2132.64]]],[2132.64,2135.36,[["so",2132.64,2132.76],["I",2132.76,2132.84],["didn't",2132.84,2133.12],["want",2133.12,2133.32],["to",2133.32,2133.44],["actually",2133.44,2133.8],["read",2133.8,2134.0],["through",2134.0,2134.28],["it.",2134.28,2134.42],["So",2134.42,2134.52],["I",2134.52,2134.59],["copy",2134.59,2134.77],["pasted",2134.77,2135.01],["the",2135.01,2135.15],["whole",2135.15,2135.36]]],[2135.36,2139.2,[["thing",2135.36,2135.68],["to",2135.68,2135.84],["an",2135.84,2136.0],["LLM",2136.0,2136.21],["and",2136.21,2136.43],["I",2136.43,2136.53],["described",2136.53,2137.07],["what",2137.07,2137.33],["I",2137.33,2137.44],["wanted",2137.44,2137.74],["and",2137.74,2137.91],["it",2137.91,2138.04],["just",2138.04,2138.26],["worked",2138.26,2138.56],["out",2138.56,2138.73],["of",2138.73,2138.86],["the",2138.86,2139.03],["box",2139.03,2139.2]]],[2139.2,2143.28,[["like",2139.2,2139.47],["LLM",2139.47,2139.69],["just",2139.69,2139.96],["vibe-coded",2139.96,2140.57],["me",2140.57,2140.73],["an",2140.73,2140.89],["animation",2140.89,2141.44],["exactly",2141.44,2141.8],["what",2141.8,2142.02],["I",2142.02,2142.11],["wanted",2142.11,2142.43],["and",2142.43,2142.61],["I",2142.61,2142.7],["was",2142.7,2142.88],["like",2142.88,2143.1],["wow",2143.1,2143.28]]],[2143.28,2148.16,[["this",2143.28,2143.6],["is",2143.6,2143.79],["amazing.",2143.79,2144.37],["So",2144.37,2144.56],["if",2144.56,2144.75],["we",2144.75,2144.94],["can",2144.94,2145.2],["make",2145.2,2145.52],["docs",2145.52,2145.84],["legible",2145.84,2146.3],["to",2146.3,2146.48],["LLMs,",2146.48,2146.83],["it's",2146.83,2147.12],["going",2147.12,2147.46],["to",2147.46,2147.64],["unlock",2147.64,2148.04],["a",2148.04,2148.16]]],[2148.16,2152.4,[["huge",2148.16,2148.62],["amount",2148.62,2149.27],["of",2149.27,2149.54],["kind",2149.54,2150.0],["of",2150.0,2150.28],["use",2150.28,2150.65],["and",2150.65,2151.02],["I",2151.02,2151.2],["think",2151.2,2151.41],["this",2151.41,2151.58],["is",2151.58,2151.68],["wonderful",2151.68,2152.02],["and",2152.02,2152.16],["should",2152.16,2152.4]]],[2152.4,2156.24,[["should",2152.4,2152.9],["happen",2152.9,2153.4],["more.",2153.4,2153.83],["The",2153.83,2154.12],["other",2154.12,2154.55],["thing",2154.55,2154.98],["I",2154.98,2155.12],["wanted",2155.12,2155.34],["to",2155.34,2155.44],["point",2155.44,2155.63],["out",2155.63,2155.76],["is",2155.76,2155.86],["that",2155.86,2156.02],["you",2156.02,2156.14],["do",2156.14,2156.24]]],[2156.24,2158.96,[["unfortunately",2156.24,2156.8],["have",2156.8,2157.0],["to",2157.0,2157.12],["it's",2157.12,2157.32],["not",2157.32,2157.48],["just",2157.48,2157.68],["about",2157.68,2157.88],["taking",2157.88,2158.11],["your",2158.11,2158.27],["docs",2158.27,2158.43],["and",2158.43,2158.57],["making",2158.57,2158.8],["them",2158.8,2158.96]]],[2158.96,2161.92,[["appear",2158.96,2159.29],["in",2159.29,2159.43],["Markdown.",2159.43,2159.89],["That's",2159.89,2160.22],["the",2160.22,2160.41],["easy",2160.41,2160.64],["part.",2160.64,2160.85],["We",2160.85,2160.95],["actually",2160.95,2161.26],["have",2161.26,2161.44],["to",2161.44,2161.54],["change",2161.54,2161.78],["the",2161.78,2161.92]]],[2161.92,2166.8,[["docs",2161.92,2162.26],["because",2162.26,2162.81],["anytime",2162.81,2163.35],["your",2163.35,2163.7],["docs",2163.7,2164.04],["say",2164.04,2164.31],["click",2164.31,2164.72],["this",2164.72,2164.98],["is",2164.98,2165.14],["bad.",2165.14,2165.4],["An",2165.4,2165.55],["LLM",2165.55,2165.76],["will",2165.76,2166.02],["not",2166.02,2166.23],["be",2166.23,2166.38],["able",2166.38,2166.64],["to",2166.64,2166.8]]],[2166.8,2171.52,[["natively",2166.8,2167.48],["take",2167.48,2167.87],["this",2167.87,2168.25],["action",2168.25,2168.78],["right",2168.78,2169.24],["now.",2169.24,2169.62],["So,",2169.62,2169.92],["Vercel,",2169.92,2170.3],["for",2170.3,2170.48],["example,",2170.48,2170.91],["is",2170.91,2171.05],["replacing",2171.05,2171.52]]],[2171.52,2175.36,[["every",2171.52,2171.87],["occurrence",2171.87,2172.52],["of",2172.52,2172.7],["click",2172.7,2173.05],["with",2173.05,2173.34],["an",2173.34,2173.52],["equivalent",2173.52,2174.07],["curl",2174.07,2174.32],["command",2174.32,2174.71],["that",2174.71,2174.96],["your",2174.96,2175.21],["LM",2175.21,2175.36]]],[2175.36,2179.76,[["agent",2175.36,2175.83],["could",2175.83,2176.29],["take",2176.29,2176.68],["on",2176.68,2176.92],["your",2176.92,2177.31],["behalf.",2177.31,2177.93],["and",2177.93,2178.24],["so",2178.24,2178.35],["I",2178.35,2178.43],["think",2178.43,2178.65],["this",2178.65,2178.83],["is",2178.83,2178.94],["very",2178.94,2179.13],["interesting.",2179.13,2179.61],["And",2179.61,2179.76]]],[2179.76,2183.04,[["then,",2179.76,2179.99],["of",2179.99,2180.11],["course,",2180.11,2180.42],["there's",2180.42,2180.74],["a",2180.74,2180.81],["Model",2180.81,2181.05],["Context",2181.05,2181.36],["Protocol",2181.36,2181.77],["from",2181.77,2182.0],["Anthropic.",2182.0,2182.49],["And",2182.49,2182.68],["this",2182.68,2182.9],["is",2182.9,2183.04]]],[2183.04,2186.72,[["also",2183.04,2183.29],["another",2183.29,2183.69],["way,",2183.69,2183.94],["it's",2183.94,2184.18],["a",2184.18,2184.28],["protocol",2184.28,2184.73],["of",2184.73,2184.88],["speaking",2184.88,2185.29],["directly",2185.29,2185.71],["to",2185.71,2185.85],["agents",2185.85,2186.17],["as",2186.17,2186.31],["this",2186.31,2186.54],["new",2186.54,2186.72]]],[2186.72,2189.68,[["consumer",2186.72,2187.08],["and",2187.08,2187.24],["manipulator",2187.24,2187.72],["of",2187.72,2187.84],["digital",2187.84,2188.16],["information.",2188.16,2188.69],["So,",2188.69,2188.86],["I'm",2188.86,2189.02],["very",2189.02,2189.23],["bullish",2189.23,2189.56],["on",2189.56,2189.68]]],[2189.68,2193.52,[["these",2189.68,2189.97],["ideas.",2189.97,2190.31],["The",2190.31,2190.5],["other",2190.5,2190.79],["thing",2190.79,2191.08],["I",2191.08,2191.18],["really",2191.18,2191.52],["like",2191.52,2191.78],["is",2191.78,2191.94],["a",2191.94,2192.05],["number",2192.05,2192.41],["of",2192.41,2192.57],["little",2192.57,2192.94],["tools",2192.94,2193.26],["here",2193.26,2193.52]]],[2193.52,2198.72,[["and",2193.52,2193.84],["there",2193.84,2194.32],["that",2194.32,2194.72],["are",2194.72,2195.04],["helping",2195.04,2195.68],["ingest",2195.68,2196.24],["data",2196.24,2196.64],["that",2196.64,2196.9],["in",2196.9,2197.06],["like",2197.06,2197.32],["very",2197.32,2197.58],["LLM",2197.58,2197.78],["friendly",2197.78,2198.25],["formats.",2198.25,2198.72]]],[2198.72,2202.72,[["So",2198.72,2198.83],["for",2198.83,2198.99],["example,",2198.99,2199.33],["when",2199.33,2199.52],["I",2199.52,2199.59],["go",2199.59,2199.71],["to",2199.71,2199.82],["a",2199.82,2199.89],["GitHub",2199.89,2200.16],["repo",2200.16,2200.48],["like",2200.48,2200.8],["my",2200.8,2200.99],["nanoGPT",2200.99,2201.5],["repo,",2201.5,2201.89],["I",2201.89,2202.02],["can't",2202.02,2202.4],["feed",2202.4,2202.72]]],[2202.72,2206.72,[["this",2202.72,2202.93],["to",2202.93,2203.05],["an",2203.05,2203.17],["LLM",2203.17,2203.34],["and",2203.34,2203.5],["ask",2203.5,2203.66],["questions",2203.66,2204.07],["about",2204.07,2204.32],["it",2204.32,2204.53],["because",2204.53,2205.07],["it's",2205.07,2205.42],["you",2205.42,2205.69],["know",2205.69,2206.03],["this",2206.03,2206.38],["is",2206.38,2206.58],["a",2206.58,2206.72]]],[2206.72,2210.48,[["human",2206.72,2207.05],["interface",2207.05,2207.61],["on",2207.61,2207.77],["GitHub.",2207.77,2208.22],["So",2208.22,2208.38],["when",2208.38,2208.66],["you",2208.66,2208.88],["just",2208.88,2209.05],["change",2209.05,2209.3],["the",2209.3,2209.44],["URL",2209.44,2209.58],["from",2209.58,2209.75],["GitHub",2209.75,2209.99],["to",2209.99,2210.1],["Gitingest,",2210.1,2210.48]]],[2210.48,2214.16,[["then",2210.48,2210.86],["this",2210.86,2211.25],["will",2211.25,2211.63],["actually",2211.63,2212.32],["concatenate",2212.32,2212.87],["all",2212.87,2213.06],["the",2213.06,2213.24],["files",2213.24,2213.52],["into",2213.52,2213.75],["a",2213.75,2213.84],["single",2213.84,2214.16]]],[2214.16,2217.52,[["giant",2214.16,2214.49],["text",2214.49,2214.76],["and",2214.76,2214.98],["it",2214.98,2215.15],["will",2215.15,2215.42],["create",2215.42,2215.81],["a",2215.81,2215.92],["directory",2215.92,2216.35],["structure",2216.35,2216.78],["etc.",2216.78,2217.0],["And",2217.0,2217.17],["this",2217.17,2217.39],["is",2217.39,2217.52]]],[2217.52,2221.52,[["ready",2217.52,2217.79],["to",2217.79,2217.92],["be",2217.92,2218.06],["copy",2218.06,2218.28],["pasted",2218.28,2218.59],["into",2218.59,2218.82],["your",2218.82,2219.04],["favorite",2219.04,2219.58],["LLM",2219.58,2219.83],["and",2219.83,2220.07],["you",2220.07,2220.31],["can",2220.31,2220.55],["do",2220.55,2220.73],["stuff.",2220.73,2221.16],["Maybe",2221.16,2221.52]]],[2221.52,2225.44,[["even",2221.52,2221.77],["more",2221.77,2222.03],["dramatic",2222.03,2222.48],["example",2222.48,2222.88],["of",2222.88,2223.04],["this",2223.04,2223.29],["is",2223.29,2223.44],["DeepWiki",2223.44,2223.93],["where",2223.93,2224.25],["it's",2224.25,2224.52],["not",2224.52,2224.74],["just",2224.74,2225.01],["the",2225.01,2225.22],["raw",2225.22,2225.44]]],[2225.44,2230.96,[["content",2225.44,2226.13],["of",2226.13,2226.39],["these",2226.39,2226.91],["files.",2226.91,2227.52],["this",2227.52,2227.95],["is",2227.95,2228.21],["from",2228.21,2228.64],["Devin",2228.64,2229.03],["but",2229.03,2229.28],["also",2229.28,2229.61],["like",2229.61,2229.93],["they",2229.93,2230.25],["have",2230.25,2230.57],["Devin",2230.57,2230.96]]],[2230.96,2234.64,[["basically",2230.96,2231.43],["do",2231.43,2231.57],["analysis",2231.57,2231.99],["of",2231.99,2232.13],["the",2232.13,2232.32],["GitHub",2232.32,2232.65],["repo",2232.65,2232.88],["and",2232.88,2233.07],["Devin",2233.07,2233.34],["basically",2233.34,2233.81],["builds",2233.81,2234.13],["up",2234.13,2234.27],["a",2234.27,2234.36],["whole",2234.36,2234.64]]],[2234.64,2239.84,[["docs",2234.64,2235.08],["pages",2235.08,2235.61],["just",2235.61,2236.05],["for",2236.05,2236.41],["your",2236.41,2236.85],["repo",2236.85,2237.29],["and",2237.29,2237.65],["you",2237.65,2238.0],["can",2238.0,2238.21],["imagine",2238.21,2238.63],["that",2238.63,2238.89],["this",2238.89,2239.16],["is",2239.16,2239.31],["even",2239.31,2239.58],["more",2239.58,2239.84]]],[2239.84,2243.44,[["helpful",2239.84,2240.29],["to",2240.29,2240.45],["copy",2240.45,2240.74],["paste",2240.74,2241.07],["into",2241.07,2241.35],["your",2241.35,2241.63],["LLM.",2241.63,2241.91],["So",2241.91,2242.08],["I",2242.08,2242.16],["love",2242.16,2242.37],["all",2242.37,2242.53],["the",2242.53,2242.7],["little",2242.7,2242.99],["tools",2242.99,2243.23],["that",2243.23,2243.44]]],[2243.44,2246.56,[["basically",2243.44,2243.82],["where",2243.82,2244.05],["you",2244.05,2244.2],["just",2244.2,2244.39],["change",2244.39,2244.66],["the",2244.66,2244.81],["URL",2244.81,2244.96],["and",2244.96,2245.12],["it",2245.12,2245.24],["makes",2245.24,2245.48],["something",2245.48,2245.88],["accessible",2245.88,2246.32],["to",2246.32,2246.44],["an",2246.44,2246.56]]],[2246.56,2247.8,[["LLM.",2246.56,2247.8]]]];
-  // On the Netflix link (/netflix) the demo runs on a mock streaming episode instead of the YouTube clip.
-  const NFX = location.pathname.replace(/^\/+|\/+$/g, '').toLowerCase() === 'netflix' || new URLSearchParams(location.search).get('theme') === 'netflix';
-  const EP = {"cues":[[5.5,9.0,[["We",5.5,5.7],["have",5.7,6.04],["one",6.04,6.31],["shot",6.31,6.64],["at",6.64,6.85],["the",6.85,7.12],["vault,",7.12,7.59],["and",7.59,7.86],["it's",7.86,8.19],["on",8.19,8.39],["Tuesday.",8.39,9.0]]],[9.5,13.0,[["Tuesday?",9.5,10.17],["The",10.17,10.47],["guards",10.47,10.99],["change",10.99,11.51],["shifts",11.51,12.03],["at",12.03,12.26],["midnight.",12.26,13.0]]],[13.5,16.5,[["That's",13.5,14.2],["exactly",14.2,15.0],["why.",15.0,15.5],["Trust",15.5,16.1],["me.",16.1,16.5]]],[17.0,21.0,[["Last",17.0,17.37],["time",17.37,17.74],["you",17.74,18.04],["said",18.04,18.41],["that,",18.41,18.85],["we",18.85,19.07],["lost",19.07,19.44],["everything",19.44,20.26],["in",20.26,20.48],["Porto.",20.48,21.0]]],[21.2,24.0,[["And",21.2,21.67],["we",21.67,22.02],["got",22.02,22.48],["it",22.48,22.83],["all",22.83,23.3],["back.",23.3,24.0]]],[24.6,28.0,[["If",24.6,24.88],["the",24.88,25.26],["cameras",25.26,26.02],["catch",26.02,26.58],["us,",26.58,26.96],["it's",26.96,27.43],["over.",27.43,28.0]]],[28.5,32.0,[["They",28.5,28.91],["won't.",28.91,29.48],["I",29.48,29.64],["looped",29.64,30.21],["the",30.21,30.53],["feed",30.53,30.94],["an",30.94,31.19],["hour",31.19,31.59],["ago.",31.59,32.0]]],[32.5,35.5,[["You're",32.5,33.41],["telling",33.41,34.46],["me",34.46,34.85],["now?",34.85,35.5]]],[36.0,41.0,[["I'm",36.0,36.38],["telling",36.38,37.15],["you",37.15,37.54],["when",37.54,38.02],["it",38.02,38.31],["matters.",38.31,39.17],["Remember",39.17,40.04],["the",40.04,40.42],["plan.",40.42,41.0]]],[42.5,46.0,[["The",42.5,42.92],["code's",42.92,43.67],["wrong.",43.67,44.41],["It",44.41,44.73],["won't",44.73,45.36],["open.",45.36,46.0]]],[46.5,49.5,[["Try",46.5,47.07],["the",47.07,47.64],["date",47.64,48.36],["we",48.36,48.79],["met.",48.79,49.5]]],[50.5,53.5,[["It's",50.5,51.21],["open.",51.21,52.07],["You",52.07,52.64],["knew.",52.64,53.5]]],[54.0,58.0,[["Trust",54.0,54.8],["me,",54.8,55.33],["Leo.",55.33,56.0],["I",56.0,56.27],["always",56.27,57.2],["know.",57.2,58.0]]]],"spk":["MAYA","LEO","MAYA","LEO","MAYA","LEO","MAYA","LEO","MAYA","LEO","MAYA","LEO","MAYA"]};
-  if (NFX) CUES = EP.cues;
-  // The YouTube clip is a section of a longer video: times are the video's own, the strip shows T0 to T1.
-  const VID = 'LCEmiRjPEtQ', T0 = NFX ? 0 : 2014, T1 = NFX ? 63 : 2248, DUR = T1 - T0;
+  const CUES = [[2014.9,2019.52,[["So",2014.9,2015.05],["I",2015.05,2015.15],["think",2015.15,2015.45],["the",2015.45,2015.66],["last",2015.66,2015.91],["part",2015.91,2016.16],["of",2016.16,2016.42],["my",2016.42,2016.68],["talk",2016.68,2017.11],["therefore",2017.11,2017.97],["focuses",2017.97,2018.66],["on",2018.66,2018.92],["can",2018.92,2019.26],["we",2019.26,2019.52]]],[2019.52,2024.24,[["just",2019.52,2019.8],["build",2019.8,2020.13],["for",2020.13,2020.35],["agents?",2020.35,2020.79],["I",2020.79,2020.9],["don't",2020.9,2021.24],["want",2021.24,2021.51],["to",2021.51,2021.68],["do",2021.68,2021.87],["this",2021.87,2022.19],["work.",2022.19,2022.58],["Can",2022.58,2022.83],["agents",2022.83,2023.28],["do",2023.28,2023.47],["this?",2023.47,2023.86],["Thank",2023.86,2024.24]]],[2024.24,2028.64,[["you.",2024.24,2026.32],["Okay.",2026.32,2026.72],["So",2026.72,2026.92],["roughly",2026.92,2027.45],["speaking,",2027.45,2028.11],["I",2028.11,2028.24],["think",2028.24,2028.64]]],[2028.64,2033.12,[["there's",2028.64,2029.1],["a",2029.1,2029.21],["new",2029.21,2029.44],["category",2029.44,2029.96],["of",2029.96,2030.13],["consumer",2030.13,2030.65],["and",2030.65,2030.88],["manipulator",2030.88,2031.57],["of",2031.57,2031.74],["digital",2031.74,2032.2],["information.",2032.2,2032.95],["It",2032.95,2033.12]]],[2033.12,2037.52,[["used",2033.12,2033.42],["to",2033.42,2033.6],["be",2033.6,2033.77],["just",2033.77,2034.07],["humans",2034.07,2034.49],["through",2034.49,2034.96],["GUIs",2034.96,2035.26],["or",2035.26,2035.44],["computers",2035.44,2035.96],["through",2035.96,2036.38],["APIs.",2036.38,2036.69],["And",2036.69,2036.9],["now",2036.9,2037.1],["we",2037.1,2037.26],["have",2037.26,2037.52]]],[2037.52,2042.8,[["a",2037.52,2037.66],["completely",2037.66,2038.45],["new",2038.45,2038.74],["thing",2038.74,2039.17],["and",2039.17,2039.45],["agents",2039.45,2039.95],["are",2039.95,2040.24],["they're",2040.24,2040.73],["computers",2040.73,2041.34],["but",2041.34,2041.58],["they",2041.58,2041.89],["are",2041.89,2042.13],["human-like",2042.13,2042.8]]],[2042.8,2045.6,[["kind",2042.8,2043.0],["of",2043.0,2043.13],["right",2043.13,2043.37],["they're",2043.37,2043.7],["people",2043.7,2043.99],["spirits",2043.99,2044.32],["there's",2044.32,2044.58],["people",2044.58,2044.81],["spirits",2044.81,2045.07],["on",2045.07,2045.17],["the",2045.17,2045.3],["internet",2045.3,2045.6]]],[2045.6,2048.32,[["and",2045.6,2045.73],["they",2045.73,2045.89],["need",2045.89,2046.05],["to",2046.05,2046.14],["interact",2046.14,2046.43],["with",2046.43,2046.59],["our",2046.59,2046.72],["software",2046.72,2047.12],["infrastructure",2047.12,2047.79],["like",2047.79,2048.01],["can",2048.01,2048.19],["we",2048.19,2048.32]]],[2048.32,2052.96,[["build",2048.32,2048.66],["for",2048.66,2048.89],["them",2048.89,2049.17],["it's",2049.17,2049.45],["a",2049.45,2049.56],["new",2049.56,2049.79],["thing",2049.79,2050.13],["so",2050.13,2050.3],["as",2050.3,2050.47],["an",2050.47,2050.64],["example",2050.64,2051.1],["you",2051.1,2051.34],["can",2051.34,2051.57],["have",2051.57,2051.86],["robots.txt",2051.86,2052.5],["on",2052.5,2052.67],["your",2052.67,2052.96]]],[2052.96,2058.32,[["domain",2052.96,2053.38],["and",2053.38,2053.62],["you",2053.62,2053.86],["can",2053.86,2054.1],["instruct",2054.1,2054.64],["or",2054.64,2054.82],["like",2054.82,2055.12],["advise",2055.12,2055.8],["I",2055.8,2055.99],["suppose",2055.99,2056.77],["web",2056.77,2057.16],["crawlers",2057.16,2058.03],["on",2058.03,2058.32]]],[2058.32,2061.52,[["how",2058.32,2058.48],["to",2058.48,2058.61],["behave",2058.61,2058.89],["on",2058.89,2059.02],["your",2059.02,2059.22],["website",2059.22,2059.55],["in",2059.55,2059.67],["the",2059.67,2059.84],["same",2059.84,2060.07],["way",2060.07,2060.25],["you",2060.25,2060.43],["can",2060.43,2060.61],["have",2060.61,2060.84],["maybe",2060.84,2061.11],["llms.txt",2061.11,2061.52]]],[2061.52,2065.68,[["file",2061.52,2061.77],["which",2061.77,2062.07],["is",2062.07,2062.22],["just",2062.22,2062.46],["a",2062.46,2062.56],["simple",2062.56,2062.91],["Markdown",2062.91,2063.36],["that's",2063.36,2063.76],["telling",2063.76,2064.23],["LLMs",2064.23,2064.52],["what",2064.52,2064.81],["this",2064.81,2065.1],["domain",2065.1,2065.5],["is",2065.5,2065.68]]],[2065.68,2070.56,[["about",2065.68,2066.09],["and",2066.09,2066.36],["this",2066.36,2066.71],["is",2066.71,2066.91],["very",2066.91,2067.26],["readable",2067.26,2067.87],["to",2067.87,2068.08],["an",2068.08,2068.28],["LLM.",2068.28,2068.62],["If",2068.62,2068.82],["it",2068.82,2069.02],["had",2069.02,2069.29],["to",2069.29,2069.49],["instead",2069.49,2070.02],["get",2070.02,2070.29],["the",2070.29,2070.56]]],[2070.56,2073.84,[["HTML",2070.56,2070.81],["of",2070.81,2070.95],["your",2070.95,2071.2],["web",2071.2,2071.4],["page",2071.4,2071.64],["and",2071.64,2071.84],["try",2071.84,2072.04],["to",2072.04,2072.18],["parse",2072.18,2072.48],["it,",2072.48,2072.64],["this",2072.64,2072.85],["is",2072.85,2072.97],["very",2072.97,2073.18],["error-prone",2073.18,2073.67],["and",2073.67,2073.84]]],[2073.84,2076.8,[["difficult",2073.84,2074.3],["and",2074.3,2074.48],["will",2074.48,2074.71],["screw",2074.71,2074.99],["it",2074.99,2075.13],["up",2075.13,2075.26],["and",2075.26,2075.45],["it's",2075.45,2075.68],["not",2075.68,2075.81],["going",2075.81,2076.01],["to",2076.01,2076.11],["work.",2076.11,2076.31],["So",2076.31,2076.4],["we",2076.4,2076.5],["can",2076.5,2076.64],["just",2076.64,2076.8]]],[2076.8,2081.28,[["directly",2076.8,2077.18],["speak",2077.18,2077.43],["to",2077.43,2077.56],["the",2077.56,2077.73],["LLM.",2077.73,2077.94],["It's",2077.94,2078.15],["worth",2078.15,2078.4],["it.",2078.4,2078.7],["a",2078.7,2078.85],["huge",2078.85,2079.23],["amount",2079.23,2079.76],["of",2079.76,2079.99],["documentation",2079.99,2081.05],["is",2081.05,2081.28]]],[2081.28,2085.6,[["currently",2081.28,2081.67],["written",2081.67,2081.98],["for",2081.98,2082.14],["people.",2082.14,2082.45],["So",2082.45,2082.56],["you",2082.56,2082.72],["will",2082.72,2083.08],["see",2083.08,2083.37],["things",2083.37,2083.87],["like",2083.87,2084.23],["lists",2084.23,2084.66],["and",2084.66,2084.95],["bold",2084.95,2085.31],["and",2085.31,2085.6]]],[2085.6,2091.2,[["pictures",2085.6,2086.17],["and",2086.17,2086.43],["this",2086.43,2086.74],["is",2086.74,2086.93],["not",2086.93,2087.19],["directly",2087.19,2087.76],["accessible",2087.76,2088.73],["by",2088.73,2088.99],["an",2088.99,2089.26],["LLM.",2089.26,2089.7],["So",2089.7,2089.97],["I",2089.97,2090.14],["see",2090.14,2090.49],["some",2090.49,2090.94],["of",2090.94,2091.2]]],[2091.2,2094.88,[["the",2091.2,2091.36],["services",2091.36,2091.71],["now",2091.71,2091.86],["are",2091.86,2092.02],["transitioning",2092.02,2092.57],["a",2092.57,2092.64],["lot",2092.64,2092.8],["of",2092.8,2092.97],["their",2092.97,2093.31],["docs",2093.31,2093.59],["to",2093.59,2093.76],["be",2093.76,2093.92],["specifically",2093.92,2094.65],["for",2094.65,2094.88]]],[2094.88,2099.44,[["LLMs.",2094.88,2095.27],["So",2095.27,2095.47],["Vercel",2095.47,2095.93],["and",2095.93,2096.19],["Stripe",2096.19,2096.65],["as",2096.65,2096.84],["an",2096.84,2097.04],["example",2097.04,2097.52],["are",2097.52,2097.76],["early",2097.76,2098.12],["movers",2098.12,2098.54],["here",2098.54,2098.84],["but",2098.84,2099.08],["there",2099.08,2099.44]]],[2099.44,2104.16,[["are",2099.44,2099.7],["a",2099.7,2099.83],["few",2099.83,2100.09],["more",2100.09,2100.42],["that",2100.42,2100.75],["I've",2100.75,2101.07],["seen",2101.07,2101.4],["already",2101.4,2101.92],["and",2101.92,2102.16],["they",2102.16,2102.45],["offer",2102.45,2102.8],["their",2102.8,2103.16],["documentation",2103.16,2103.98],["in",2103.98,2104.16]]],[2104.16,2110.08,[["Markdown.",2104.16,2104.77],["Markdown",2104.77,2105.32],["is",2105.32,2105.5],["super",2105.5,2105.87],["easy",2105.87,2106.17],["for",2106.17,2106.42],["LLMs",2106.42,2106.72],["to",2106.72,2107.0],["understand.",2107.0,2108.12],["This",2108.12,2108.59],["is",2108.59,2108.87],["great.",2108.87,2109.52],["maybe",2109.52,2110.08]]],[2110.08,2114.08,[["one",2110.08,2110.41],["simple",2110.41,2110.99],["example",2110.99,2111.66],["from",2111.66,2112.07],["my",2112.07,2112.32],["experience",2112.32,2112.83],["as",2112.83,2112.97],["well.",2112.97,2113.25],["Maybe",2113.25,2113.52],["some",2113.52,2113.75],["of",2113.75,2113.89],["you",2113.89,2114.08]]],[2114.08,2118.6,[["know",2114.08,2114.36],["3Blue1Brown.",2114.36,2115.09],["He",2115.09,2115.26],["makes",2115.26,2115.6],["beautiful",2115.6,2116.37],["animation",2116.37,2117.14],["videos",2117.14,2117.68],["on",2117.68,2117.91],["YouTube.",2117.91,2118.6]]],[2123.2,2127.44,[["Yeah,",2123.2,2123.49],["I",2123.49,2123.59],["love",2123.59,2123.83],["this",2123.83,2124.07],["library.",2124.07,2124.51],["So",2124.51,2124.65],["that",2124.65,2124.89],["he",2124.89,2125.04],["wrote",2125.04,2125.44],["Manim",2125.44,2125.84],["and",2125.84,2126.11],["I",2126.11,2126.24],["wanted",2126.24,2126.71],["to",2126.71,2126.91],["make",2126.91,2127.24],["my",2127.24,2127.44]]],[2127.44,2132.64,[["own",2127.44,2127.85],["and",2127.85,2128.25],["there's",2128.25,2129.06],["extensive",2129.06,2130.08],["documentations",2130.08,2131.06],["on",2131.06,2131.26],["how",2131.26,2131.52],["to",2131.52,2131.72],["use",2131.72,2131.98],["Manim",2131.98,2132.38],["and",2132.38,2132.64]]],[2132.64,2135.36,[["so",2132.64,2132.76],["I",2132.76,2132.84],["didn't",2132.84,2133.12],["want",2133.12,2133.32],["to",2133.32,2133.44],["actually",2133.44,2133.8],["read",2133.8,2134.0],["through",2134.0,2134.28],["it.",2134.28,2134.42],["So",2134.42,2134.52],["I",2134.52,2134.59],["copy",2134.59,2134.77],["pasted",2134.77,2135.01],["the",2135.01,2135.15],["whole",2135.15,2135.36]]],[2135.36,2139.2,[["thing",2135.36,2135.68],["to",2135.68,2135.84],["an",2135.84,2136.0],["LLM",2136.0,2136.21],["and",2136.21,2136.43],["I",2136.43,2136.53],["described",2136.53,2137.07],["what",2137.07,2137.33],["I",2137.33,2137.44],["wanted",2137.44,2137.74],["and",2137.74,2137.91],["it",2137.91,2138.04],["just",2138.04,2138.26],["worked",2138.26,2138.56],["out",2138.56,2138.73],["of",2138.73,2138.86],["the",2138.86,2139.03],["box",2139.03,2139.2]]],[2139.2,2143.28,[["like",2139.2,2139.47],["LLM",2139.47,2139.69],["just",2139.69,2139.96],["vibe-coded",2139.96,2140.57],["me",2140.57,2140.73],["an",2140.73,2140.89],["animation",2140.89,2141.44],["exactly",2141.44,2141.8],["what",2141.8,2142.02],["I",2142.02,2142.11],["wanted",2142.11,2142.43],["and",2142.43,2142.61],["I",2142.61,2142.7],["was",2142.7,2142.88],["like",2142.88,2143.1],["wow",2143.1,2143.28]]],[2143.28,2148.16,[["this",2143.28,2143.6],["is",2143.6,2143.79],["amazing.",2143.79,2144.37],["So",2144.37,2144.56],["if",2144.56,2144.75],["we",2144.75,2144.94],["can",2144.94,2145.2],["make",2145.2,2145.52],["docs",2145.52,2145.84],["legible",2145.84,2146.3],["to",2146.3,2146.48],["LLMs,",2146.48,2146.83],["it's",2146.83,2147.12],["going",2147.12,2147.46],["to",2147.46,2147.64],["unlock",2147.64,2148.04],["a",2148.04,2148.16]]],[2148.16,2152.4,[["huge",2148.16,2148.62],["amount",2148.62,2149.27],["of",2149.27,2149.54],["kind",2149.54,2150.0],["of",2150.0,2150.28],["use",2150.28,2150.65],["and",2150.65,2151.02],["I",2151.02,2151.2],["think",2151.2,2151.41],["this",2151.41,2151.58],["is",2151.58,2151.68],["wonderful",2151.68,2152.02],["and",2152.02,2152.16],["should",2152.16,2152.4]]],[2152.4,2156.24,[["should",2152.4,2152.9],["happen",2152.9,2153.4],["more.",2153.4,2153.83],["The",2153.83,2154.12],["other",2154.12,2154.55],["thing",2154.55,2154.98],["I",2154.98,2155.12],["wanted",2155.12,2155.34],["to",2155.34,2155.44],["point",2155.44,2155.63],["out",2155.63,2155.76],["is",2155.76,2155.86],["that",2155.86,2156.02],["you",2156.02,2156.14],["do",2156.14,2156.24]]],[2156.24,2158.96,[["unfortunately",2156.24,2156.8],["have",2156.8,2157.0],["to",2157.0,2157.12],["it's",2157.12,2157.32],["not",2157.32,2157.48],["just",2157.48,2157.68],["about",2157.68,2157.88],["taking",2157.88,2158.11],["your",2158.11,2158.27],["docs",2158.27,2158.43],["and",2158.43,2158.57],["making",2158.57,2158.8],["them",2158.8,2158.96]]],[2158.96,2161.92,[["appear",2158.96,2159.29],["in",2159.29,2159.43],["Markdown.",2159.43,2159.89],["That's",2159.89,2160.22],["the",2160.22,2160.41],["easy",2160.41,2160.64],["part.",2160.64,2160.85],["We",2160.85,2160.95],["actually",2160.95,2161.26],["have",2161.26,2161.44],["to",2161.44,2161.54],["change",2161.54,2161.78],["the",2161.78,2161.92]]],[2161.92,2166.8,[["docs",2161.92,2162.26],["because",2162.26,2162.81],["anytime",2162.81,2163.35],["your",2163.35,2163.7],["docs",2163.7,2164.04],["say",2164.04,2164.31],["click",2164.31,2164.72],["this",2164.72,2164.98],["is",2164.98,2165.14],["bad.",2165.14,2165.4],["An",2165.4,2165.55],["LLM",2165.55,2165.76],["will",2165.76,2166.02],["not",2166.02,2166.23],["be",2166.23,2166.38],["able",2166.38,2166.64],["to",2166.64,2166.8]]],[2166.8,2171.52,[["natively",2166.8,2167.48],["take",2167.48,2167.87],["this",2167.87,2168.25],["action",2168.25,2168.78],["right",2168.78,2169.24],["now.",2169.24,2169.62],["So,",2169.62,2169.92],["Vercel,",2169.92,2170.3],["for",2170.3,2170.48],["example,",2170.48,2170.91],["is",2170.91,2171.05],["replacing",2171.05,2171.52]]],[2171.52,2175.36,[["every",2171.52,2171.87],["occurrence",2171.87,2172.52],["of",2172.52,2172.7],["click",2172.7,2173.05],["with",2173.05,2173.34],["an",2173.34,2173.52],["equivalent",2173.52,2174.07],["curl",2174.07,2174.32],["command",2174.32,2174.71],["that",2174.71,2174.96],["your",2174.96,2175.21],["LM",2175.21,2175.36]]],[2175.36,2179.76,[["agent",2175.36,2175.83],["could",2175.83,2176.29],["take",2176.29,2176.68],["on",2176.68,2176.92],["your",2176.92,2177.31],["behalf.",2177.31,2177.93],["and",2177.93,2178.24],["so",2178.24,2178.35],["I",2178.35,2178.43],["think",2178.43,2178.65],["this",2178.65,2178.83],["is",2178.83,2178.94],["very",2178.94,2179.13],["interesting.",2179.13,2179.61],["And",2179.61,2179.76]]],[2179.76,2183.04,[["then,",2179.76,2179.99],["of",2179.99,2180.11],["course,",2180.11,2180.42],["there's",2180.42,2180.74],["a",2180.74,2180.81],["Model",2180.81,2181.05],["Context",2181.05,2181.36],["Protocol",2181.36,2181.77],["from",2181.77,2182.0],["Anthropic.",2182.0,2182.49],["And",2182.49,2182.68],["this",2182.68,2182.9],["is",2182.9,2183.04]]],[2183.04,2186.72,[["also",2183.04,2183.29],["another",2183.29,2183.69],["way,",2183.69,2183.94],["it's",2183.94,2184.18],["a",2184.18,2184.28],["protocol",2184.28,2184.73],["of",2184.73,2184.88],["speaking",2184.88,2185.29],["directly",2185.29,2185.71],["to",2185.71,2185.85],["agents",2185.85,2186.17],["as",2186.17,2186.31],["this",2186.31,2186.54],["new",2186.54,2186.72]]],[2186.72,2189.68,[["consumer",2186.72,2187.08],["and",2187.08,2187.24],["manipulator",2187.24,2187.72],["of",2187.72,2187.84],["digital",2187.84,2188.16],["information.",2188.16,2188.69],["So,",2188.69,2188.86],["I'm",2188.86,2189.02],["very",2189.02,2189.23],["bullish",2189.23,2189.56],["on",2189.56,2189.68]]],[2189.68,2193.52,[["these",2189.68,2189.97],["ideas.",2189.97,2190.31],["The",2190.31,2190.5],["other",2190.5,2190.79],["thing",2190.79,2191.08],["I",2191.08,2191.18],["really",2191.18,2191.52],["like",2191.52,2191.78],["is",2191.78,2191.94],["a",2191.94,2192.05],["number",2192.05,2192.41],["of",2192.41,2192.57],["little",2192.57,2192.94],["tools",2192.94,2193.26],["here",2193.26,2193.52]]],[2193.52,2198.72,[["and",2193.52,2193.84],["there",2193.84,2194.32],["that",2194.32,2194.72],["are",2194.72,2195.04],["helping",2195.04,2195.68],["ingest",2195.68,2196.24],["data",2196.24,2196.64],["that",2196.64,2196.9],["in",2196.9,2197.06],["like",2197.06,2197.32],["very",2197.32,2197.58],["LLM",2197.58,2197.78],["friendly",2197.78,2198.25],["formats.",2198.25,2198.72]]],[2198.72,2202.72,[["So",2198.72,2198.83],["for",2198.83,2198.99],["example,",2198.99,2199.33],["when",2199.33,2199.52],["I",2199.52,2199.59],["go",2199.59,2199.71],["to",2199.71,2199.82],["a",2199.82,2199.89],["GitHub",2199.89,2200.16],["repo",2200.16,2200.48],["like",2200.48,2200.8],["my",2200.8,2200.99],["nanoGPT",2200.99,2201.5],["repo,",2201.5,2201.89],["I",2201.89,2202.02],["can't",2202.02,2202.4],["feed",2202.4,2202.72]]],[2202.72,2206.72,[["this",2202.72,2202.93],["to",2202.93,2203.05],["an",2203.05,2203.17],["LLM",2203.17,2203.34],["and",2203.34,2203.5],["ask",2203.5,2203.66],["questions",2203.66,2204.07],["about",2204.07,2204.32],["it",2204.32,2204.53],["because",2204.53,2205.07],["it's",2205.07,2205.42],["you",2205.42,2205.69],["know",2205.69,2206.03],["this",2206.03,2206.38],["is",2206.38,2206.58],["a",2206.58,2206.72]]],[2206.72,2210.48,[["human",2206.72,2207.05],["interface",2207.05,2207.61],["on",2207.61,2207.77],["GitHub.",2207.77,2208.22],["So",2208.22,2208.38],["when",2208.38,2208.66],["you",2208.66,2208.88],["just",2208.88,2209.05],["change",2209.05,2209.3],["the",2209.3,2209.44],["URL",2209.44,2209.58],["from",2209.58,2209.75],["GitHub",2209.75,2209.99],["to",2209.99,2210.1],["Gitingest,",2210.1,2210.48]]],[2210.48,2214.16,[["then",2210.48,2210.86],["this",2210.86,2211.25],["will",2211.25,2211.63],["actually",2211.63,2212.32],["concatenate",2212.32,2212.87],["all",2212.87,2213.06],["the",2213.06,2213.24],["files",2213.24,2213.52],["into",2213.52,2213.75],["a",2213.75,2213.84],["single",2213.84,2214.16]]],[2214.16,2217.52,[["giant",2214.16,2214.49],["text",2214.49,2214.76],["and",2214.76,2214.98],["it",2214.98,2215.15],["will",2215.15,2215.42],["create",2215.42,2215.81],["a",2215.81,2215.92],["directory",2215.92,2216.35],["structure",2216.35,2216.78],["etc.",2216.78,2217.0],["And",2217.0,2217.17],["this",2217.17,2217.39],["is",2217.39,2217.52]]],[2217.52,2221.52,[["ready",2217.52,2217.79],["to",2217.79,2217.92],["be",2217.92,2218.06],["copy",2218.06,2218.28],["pasted",2218.28,2218.59],["into",2218.59,2218.82],["your",2218.82,2219.04],["favorite",2219.04,2219.58],["LLM",2219.58,2219.83],["and",2219.83,2220.07],["you",2220.07,2220.31],["can",2220.31,2220.55],["do",2220.55,2220.73],["stuff.",2220.73,2221.16],["Maybe",2221.16,2221.52]]],[2221.52,2225.44,[["even",2221.52,2221.77],["more",2221.77,2222.03],["dramatic",2222.03,2222.48],["example",2222.48,2222.88],["of",2222.88,2223.04],["this",2223.04,2223.29],["is",2223.29,2223.44],["DeepWiki",2223.44,2223.93],["where",2223.93,2224.25],["it's",2224.25,2224.52],["not",2224.52,2224.74],["just",2224.74,2225.01],["the",2225.01,2225.22],["raw",2225.22,2225.44]]],[2225.44,2230.96,[["content",2225.44,2226.13],["of",2226.13,2226.39],["these",2226.39,2226.91],["files.",2226.91,2227.52],["this",2227.52,2227.95],["is",2227.95,2228.21],["from",2228.21,2228.64],["Devin",2228.64,2229.03],["but",2229.03,2229.28],["also",2229.28,2229.61],["like",2229.61,2229.93],["they",2229.93,2230.25],["have",2230.25,2230.57],["Devin",2230.57,2230.96]]],[2230.96,2234.64,[["basically",2230.96,2231.43],["do",2231.43,2231.57],["analysis",2231.57,2231.99],["of",2231.99,2232.13],["the",2232.13,2232.32],["GitHub",2232.32,2232.65],["repo",2232.65,2232.88],["and",2232.88,2233.07],["Devin",2233.07,2233.34],["basically",2233.34,2233.81],["builds",2233.81,2234.13],["up",2234.13,2234.27],["a",2234.27,2234.36],["whole",2234.36,2234.64]]],[2234.64,2239.84,[["docs",2234.64,2235.08],["pages",2235.08,2235.61],["just",2235.61,2236.05],["for",2236.05,2236.41],["your",2236.41,2236.85],["repo",2236.85,2237.29],["and",2237.29,2237.65],["you",2237.65,2238.0],["can",2238.0,2238.21],["imagine",2238.21,2238.63],["that",2238.63,2238.89],["this",2238.89,2239.16],["is",2239.16,2239.31],["even",2239.31,2239.58],["more",2239.58,2239.84]]],[2239.84,2243.44,[["helpful",2239.84,2240.29],["to",2240.29,2240.45],["copy",2240.45,2240.74],["paste",2240.74,2241.07],["into",2241.07,2241.35],["your",2241.35,2241.63],["LLM.",2241.63,2241.91],["So",2241.91,2242.08],["I",2242.08,2242.16],["love",2242.16,2242.37],["all",2242.37,2242.53],["the",2242.53,2242.7],["little",2242.7,2242.99],["tools",2242.99,2243.23],["that",2243.23,2243.44]]],[2243.44,2246.56,[["basically",2243.44,2243.82],["where",2243.82,2244.05],["you",2244.05,2244.2],["just",2244.2,2244.39],["change",2244.39,2244.66],["the",2244.66,2244.81],["URL",2244.81,2244.96],["and",2244.96,2245.12],["it",2245.12,2245.24],["makes",2245.24,2245.48],["something",2245.48,2245.88],["accessible",2245.88,2246.32],["to",2246.32,2246.44],["an",2246.44,2246.56]]],[2246.56,2247.8,[["LLM.",2246.56,2247.8]]]];
+  // The clip is a section of a longer YouTube video: times are the video's own, the strip shows T0 to T1.
+  const VID = 'LCEmiRjPEtQ', T0 = 2014, T1 = 2248, DUR = T1 - T0;
   const W = [];
   CUES.forEach(([cs,ce,ws],li) => ws.forEach(([t,s,e]) => W.push({t, n:t.toLowerCase().replace(/[^a-z0-9'.]/g,'').replace(/^\.+|\.+$/g,''), s, e, li})));
   const box = $('#rec-video'), strip = $('#rec-strip'), head = $('#rec-head'), tx = $('#rec-tx'), hitsEl = $('#rec-hits'), q = $('#rec-q');
@@ -2245,51 +2236,11 @@ document.addEventListener('click', e => {
   // speech regions on the strip
   CUES.forEach(([cs,ce,ws]) => { const s = ws[0][1], e = ws[ws.length-1][2]; const d = document.createElement('div'); d.className='sp'; d.style.left = pos(s)+'%'; d.style.width = (e-s)/DUR*100+'%'; strip.appendChild(d); });
   // transcript
-  tx.innerHTML = CUES.map(([cs],li) => `<div class="rec-line" data-li="${li}"><span class="lt">${clock(cs)}</span><span>${NFX ? `<b class="spk">${EP.spk[li]}</b> ` : ''}${W.map((w,i) => w.li===li ? `<button type="button" class="rec-w" data-i="${i}">${esc(w.t)}</button>` : '').join(' ')}</span></div>`).join('');
+  tx.innerHTML = CUES.map(([cs],li) => `<div class="rec-line" data-li="${li}"><span class="lt">${clock(cs)}</span><span>${W.map((w,i) => w.li===li ? `<button type="button" class="rec-w" data-i="${i}">${esc(w.t)}</button>` : '').join(' ')}</span></div>`).join('');
   const wEls = [...tx.querySelectorAll('.rec-w')], lEls = [...tx.querySelectorAll('.rec-line')];
-  // Mock streaming episode: an original one-minute scene drawn in HTML/SVG, with a clock instead of a video file.
-  function mockPlayer() {
-    const SC = [['intro', 0, 5], ['roof', 5, 24], ['ctrl', 24, 42], ['vault', 42, 58.5], ['end', 58.5, 63]];
-    const win = Array.from({ length: 34 }, (_, i) => `<rect x="${20 + (i % 17) * 34}" y="${215 + Math.floor(i / 17) * 26 + (i * 7) % 12}" width="7" height="9" fill="#F7C873" opacity="${(i * 37) % 5 ? .85 : .25}"/>`).join('');
-    box.innerHTML = `<div class="nx paused" id="nx" role="button" tabindex="0" aria-label="Play or pause the episode">
-      <div class="nx-s nx-intro on poster" data-s="intro"><div class="nx-rib">${'<i></i>'.repeat(9)}</div><div class="nx-title"><b>RECOGNITO</b><small>Original demo · Episode 1</small></div></div>
-      <div class="nx-s" data-s="roof"><svg viewBox="0 0 640 360" preserveAspectRatio="xMidYMid slice"><defs><linearGradient id="nxs" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0B1530"/><stop offset="1" stop-color="#2B1B3A"/></linearGradient></defs><rect width="640" height="360" fill="url(#nxs)"/><circle cx="520" cy="70" r="26" fill="#F3EBD2" opacity=".9"/><path d="M0 250h40v-60h30v40h40v-80h50v70h30v-40h60v90h40v-110h50v80h40v-50h50v60h40v-90h60v100h70V360H0z" fill="#05070F"/>${win}<rect x="0" y="300" width="640" height="60" fill="#02030A"/><g fill="#000"><ellipse cx="210" cy="292" rx="22" ry="26"/><rect x="186" y="300" width="48" height="60" rx="18"/><ellipse cx="430" cy="290" rx="20" ry="24"/><rect x="408" y="298" width="44" height="62" rx="18"/></g></svg><span class="nx-tag">PORTO · ROOFTOP · 11:58 PM</span></div>
-      <div class="nx-s" data-s="ctrl"><svg viewBox="0 0 640 360" preserveAspectRatio="xMidYMid slice"><rect width="640" height="360" fill="#06110C"/>${Array.from({ length: 12 }, (_, i) => `<rect x="${60 + (i % 4) * 132}" y="${40 + Math.floor(i / 4) * 86}" width="118" height="72" rx="4" fill="${i === 5 ? '#123B25' : '#0B2417'}" stroke="#1F5C3B"/>${i === 5 ? `<circle cx="${60 + 1 * 132 + 106}" cy="${40 + 86 + 12}" r="5" fill="#E50914"/>` : ''}`).join('')}<rect x="0" y="300" width="640" height="60" fill="#020604"/><g fill="#000"><ellipse cx="250" cy="300" rx="22" ry="26"/><rect x="226" y="308" width="48" height="52" rx="18"/></g></svg><span class="nx-tag">CONTROL ROOM · 12:06 AM</span></div>
-      <div class="nx-s" data-s="vault"><svg viewBox="0 0 640 360" preserveAspectRatio="xMidYMid slice"><defs><radialGradient id="nxv" cx=".5" cy=".45" r=".7"><stop offset="0" stop-color="#3A3228"/><stop offset="1" stop-color="#0A0907"/></radialGradient></defs><rect width="640" height="360" fill="url(#nxv)"/><circle cx="320" cy="170" r="128" fill="#1B1813" stroke="#6E6252" stroke-width="6"/><g class="nx-door" id="nx-door" style="transform-box:fill-box"><circle cx="320" cy="170" r="104" fill="#2C271F" stroke="#8C7C66" stroke-width="4"/>${Array.from({ length: 6 }, (_, i) => `<rect x="316" y="84" width="8" height="70" rx="4" fill="#A8977E" transform="rotate(${i * 60} 320 170)"/>`).join('')}<circle cx="320" cy="170" r="26" fill="#A8977E"/></g></svg><span class="nx-tag">THE VAULT · 12:41 AM</span></div>
-      <div class="nx-s nx-end" data-s="end"><div><b>Search any line. Jump to the moment.</b><small>Recognito · built in 2020, before LLMs</small></div></div>
-      <div class="nx-sub" id="nx-sub"></div><span class="nx-big" aria-hidden="true"></span>
-      <div class="nx-ui"><span id="nx-pp">Play</span><span class="nx-time" id="nx-time">0:00 / 1:03</span></div></div>`;
-    const nx = $('#nx'), sub = $('#nx-sub'), door = $('#nx-door'), scenes = [...nx.querySelectorAll('.nx-s')];
-    let t = 0, playing = false, last = 0, raf = 0, curS = 'intro';
-    const mmss = x => `${Math.floor(x / 60)}:${String(Math.floor(x % 60)).padStart(2, '0')}`;
-    function draw() {
-      const sc = (SC.find(([, a, b]) => t >= a && t < b) || SC[SC.length - 1])[0];
-      if (sc !== curS) { scenes.forEach(el => { const on = el.dataset.s === sc; el.classList.toggle('on', on); if (on && sc === 'intro') { el.classList.remove('on'); void el.offsetWidth; el.classList.add('on'); } }); curS = sc; }
-      const li = CUES.findIndex(([a, b]) => t >= a && t < b);
-      sub.innerHTML = li >= 0 ? `<em>${EP.spk[li]}</em>${esc(CUES[li][2].map(w => w[0]).join(' '))}` : '';
-      door.classList.toggle('open', t >= 51);
-      $('#nx-time').textContent = `${mmss(t)} / ${mmss(DUR)}`; $('#nx-pp').textContent = playing ? 'Pause' : 'Play';
-      nx.classList.toggle('paused', !playing);
-    }
-    function frame(now) { if (!playing) return; t += (now - last) / 1000; last = now; if (t >= DUR) { t = DUR; playing = false; } draw(); tick(); if (playing) raf = requestAnimationFrame(frame); }
-    const intro = nx.querySelector('.nx-intro');
-    function play(on) {
-      playing = on; cancelAnimationFrame(raf);
-      if (on) { if (t >= DUR) t = 0; if (t < 0.5 && intro.classList.contains('poster')) { intro.classList.remove('poster', 'on'); void intro.offsetWidth; intro.classList.add('on'); } last = performance.now(); raf = requestAnimationFrame(frame); }
-      draw();
-    }
-    nx.addEventListener('click', () => play(!playing));
-    nx.addEventListener('keydown', e => { if (e.key === ' ' || e.key === 'Enter') { e.preventDefault(); play(!playing); } });
-    draw();
-    return { vid: { get paused() { return !playing; }, pause() { play(false); }, get currentTime() { return t; } },
-             seek(x) { t = Math.max(0, Math.min(DUR, x - 0.3)); draw(); tick(); play(true); } };
-  }
-  let vid, seek;
-  if (NFX) { const m = mockPlayer(); vid = m.vid; seek = m.seek; window.REC_PLAYER = vid; }
-  else {
   // YouTube player, loaded on first use (privacy-enhanced mode). Until then the poster is a button.
   let yt = null, ready = false, want = null, poll = 0;
-  vid = { get paused() { return !yt || !ready || yt.getPlayerState() !== 1; }, pause() { if (yt && ready) yt.pauseVideo(); }, get currentTime() { return yt && ready ? yt.getCurrentTime() : T0; } };
+  const vid = { get paused() { return !yt || !ready || yt.getPlayerState() !== 1; }, pause() { if (yt && ready) yt.pauseVideo(); }, get currentTime() { return yt && ready ? yt.getCurrentTime() : T0; } };
   window.REC_PLAYER = vid;
   function load(startAt) {
     want = startAt; if (yt) return;
@@ -2304,24 +2255,14 @@ document.addEventListener('click', e => {
       sc.onerror = () => { box.innerHTML = `<a class="rec-facade" href="https://www.youtube.com/watch?v=${VID}&t=${T0}s" target="_blank" rel="noopener" style="display:grid;place-items:center;color:#fff;text-decoration:none">Watch on YouTube ↗</a>`; };
       document.head.appendChild(sc); }
   }
-  seek = function (t) { const at = Math.max(T0, t - 0.3); if (yt && ready) { yt.seekTo(at, true); yt.playVideo(); } else load(at); setTimeout(tick, 60); };
+  function seek(t) { const at = Math.max(T0, t - 0.3); if (yt && ready) { yt.seekTo(at, true); yt.playVideo(); } else load(at); setTimeout(tick, 60); }
   $('#rec-facade').addEventListener('click', () => load(T0));
-  }
   tx.addEventListener('click', e => { const b = e.target.closest('.rec-w'); if (b) seek(W[+b.dataset.i].s); });
   strip.addEventListener('click', e => { const r = strip.getBoundingClientRect(); seek(T0 + (e.clientX - r.left) / r.width * DUR + 0.3); });
 
   // Related words, so a search works on meaning as well as exact wording
   const REL = {protocol:['mcp'], agents:['agent','bots','ai'], llms:['llm','ai','model','models','chatgpt'], llm:['ai','model','chatgpt'], docs:['documentation','documents','manual'],
-    documentation:['docs','manual'], markdown:['md'], click:['button','tap','ui'], curl:['api','command','cli'], github:['repo','git','code'], apis:['api'], website:['site','web'], anthropic:['claude'],
-    vault:['safe','bank'], cameras:['camera','cctv','security'], guards:['guard','security'], midnight:['night'], feed:['footage','video'], code:['password','pin','combination'], open:['unlock','unlocked'], trust:['believe']};
-  if (NFX) {
-    q.value = 'vault'; q.placeholder = 'Any line in the episode: vault, Tuesday, trust me…';
-    document.querySelector('.rec-try').innerHTML = '<span class="note">TRY</span>' + ['vault', 'Tuesday', 'trust me', 'cameras', 'remember', 'the code'].map(w => `<button type="button" class="mini">${w}</button>`).join('');
-    const intro = $('#h-rec').nextElementSibling; intro.textContent = 'A side project I built in 2020, before LLMs: search a video for the moment a word is spoken, then jump to it. Here it runs on a one-minute mock episode written for this demo: search any line of dialogue and jump straight to that scene.';
-    document.querySelector('#wp-rec .rep').textContent = 'Mock episode written and animated for this demo, with original characters and dialogue. Not affiliated with Netflix.';
-    const art = document.querySelector('.pcard[data-p="rec"] image'); if (art) art.setAttribute('href', 'data:image/svg+xml,' + encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 264 112"><rect width="264" height="112" fill="#000"/>' + Array.from({ length: 9 }, (_, i) => `<rect x="${84 + i * 11}" y="0" width="6" height="112" fill="#E50914" opacity="${0.35 + (i % 3) * 0.2}"/>`).join('') + '<text x="132" y="100" text-anchor="middle" font-family="Helvetica,Arial" font-weight="800" font-size="14" letter-spacing="5" fill="#fff">RECOGNITO</text></svg>'));
-    const tag = document.querySelector('.pcard[data-p="rec"] .ta'); if (tag) tag.textContent = 'vault';
-  }
+    documentation:['docs','manual'], markdown:['md'], click:['button','tap','ui'], curl:['api','command','cli'], github:['repo','git','code'], apis:['api'], website:['site','web'], anthropic:['claude']};
   const relOf = t => Object.keys(REL).filter(k => REL[k].includes(t));
   function search(str) {
     const toks = (str.toLowerCase().match(/[a-z0-9'.]+/g) || []).map(t => t.replace(/^\.+|\.+$/g, '')).filter(Boolean);
@@ -2352,7 +2293,7 @@ document.addEventListener('click', e => {
       const li = W[h.i].li;
       const line = W.map((w,i) => w.li!==li ? null : (i>=h.i && i<h.i+h.len ? `<mark>${esc(w.t)}</mark>` : esc(w.t))).filter(x => x!==null).join(' ');
       return `<li><button type="button" data-t="${W[h.i].s}"><span class="ts">${clock(W[h.i].s)}</span><span>${line}${h.rel ? ' <span class="relw">related word</span>' : ''}</span></button></li>`;
-    }).join('') : (q.value.trim() ? `<li class="empty">${NFX ? 'Not said in this episode.' : 'Not said in this clip.'} Try any word from the transcript.</li>` : '');
+    }).join('') : (q.value.trim() ? `<li class="empty">Not said in this clip. Try any word from the transcript.</li>` : '');
   }
   hitsEl.addEventListener('click', e => { const b = e.target.closest('button'); if (b) seek(+b.dataset.t); });
   q.addEventListener('input', render);
@@ -2389,7 +2330,7 @@ document.addEventListener('click', e => {
   const COL = { Zuora: '#00B39F', 'Ecodrop Technologies': '#1C9A5E', OneTrust: '#0FA36F', Capgemini: '#0070AD', 'Goldman Sachs': '#7399C6' };
   const row = $('#jrow');
   const order = R.slice().sort((a, b) => b.s - a.s);
-  row.innerHTML = order.map(r => `<button class="jcard" type="button" aria-expanded="false" data-n="${esc(r.n)}" style="--jc:${COL[r.n] || 'var(--accent)'}"><span class="jb"></span><span class="jin"><span class="jy">${esc(r.y)}${r.now ? '<span class="now">Now</span>' : ''}${r.lane === 'fnd' ? '<span>· Founder</span>' : ''}</span><span class="jn">${esc(r.n)}</span><span class="jt">${esc(r.t)}</span><span class="jm"><b class="num">${esc(r.big)}</b><span>${esc(r.bigl)}</span></span><ul>${r.pts.map(p => `<li>${p}</li>`).join('')}</ul><span class="more">Details +</span></span></button>`).join('');
+  row.innerHTML = order.map(r => `<button class="jcard" type="button" aria-expanded="false" data-n="${esc(r.n)}" style="--jc:${COL[r.n] || 'var(--accent)'}"><span class="jb"></span><span class="jin"><span class="jy">${esc(r.y)}${r.lane === 'fnd' ? '<span>· Founder</span>' : ''}</span><span class="jn">${esc(r.n)}</span><span class="jt">${esc(r.t)}</span><span class="jm"><b class="num">${esc(r.big)}</b><span>${esc(r.bigl)}</span></span><ul>${r.pts.map(p => `<li>${p}</li>`).join('')}</ul><span class="more">Details +</span></span></button>`).join('');
   row.addEventListener('click', e => { const c = e.target.closest('.jcard'); if (c) c.setAttribute('aria-expanded', c.getAttribute('aria-expanded') !== 'true'); });
   const page = d => row.scrollBy({ left: d * row.clientWidth * .8, behavior: reduce ? 'auto' : 'smooth' });
   $('#j-prev').addEventListener('click', () => page(-1)); $('#j-next').addEventListener('click', () => page(1));
@@ -2427,7 +2368,7 @@ document.addEventListener('click', e => {
           'He had thorough understanding of the business requirements and ensured clear communication of technical specs across multiple Dev teams. Resultantly, the final product was delivered on time and solved client needs. He will be a great ally for any Technical team he works with.'] },
   ];
   const ready = E.every(e => e.q && e.q.length);
-  $('#e-row').innerHTML = E.map(e => `<figure class="e-card" style="--ec:${e.c};margin:0"><blockquote class="e-q">${e.q.map(t => `<p>${esc(t)}</p>`).join('')}</blockquote><figcaption class="e-p">${e.img ? `<img class="e-av e-ph" src="${e.img}" alt="${esc(e.n)}" width="48" height="48" loading="lazy">` : `<span class="e-av" aria-hidden="true">${esc(e.i)}</span>`}<span><span class="e-nm">${esc(e.n)}</span><span class="e-ti">${esc(e.t)}${e.co ? ` <span class="e-co">· ${esc(e.co)}</span>` : ''}</span><span class="e-r">${esc(e.r)}</span></span></figcaption></figure>`).join('');
+  $('#e-row').innerHTML = E.map(e => `<figure class="e-card" style="--ec:${e.c};margin:0"><blockquote class="e-q">${e.q.map(t => `<p>${esc(t)}</p>`).join('')}</blockquote><figcaption class="e-p">${e.img ? `<img class="e-av e-ph" src="${e.img}" alt="${esc(e.n)}" width="48" height="48">` : `<span class="e-av" aria-hidden="true">${esc(e.i)}</span>`}<span><span class="e-nm">${esc(e.n)}</span><span class="e-ti">${esc(e.t)}${e.co ? ` <span class="e-co">· ${esc(e.co)}</span>` : ''}</span><span class="e-r">${esc(e.r)}</span></span></figcaption></figure>`).join('');
   if (!ready) $('#endorse').hidden = true;
 }
 
@@ -2557,7 +2498,6 @@ document.querySelectorAll('.trace').forEach(tr => {
     google:     { n: 'Google',     s: 'light', paper: '#FFFFFF', panel: '#FFFFFF', band: '#F1F3F4', ink: '#202124', a: '#1967D2', ai: '#FFFFFF', hi: '#4285F4', stripe: ['#4285F4', '#EA4335', '#FBBC05', '#34A853'], hard: true, font: '"Roboto", Arial, sans-serif', gf: 'Roboto:wght@400;500;600;700', btn: '#0B57D0', bi: '#FFFFFF', r: '999px' },
     meta:       { n: 'Meta',       s: 'light', paper: '#FFFFFF', panel: '#FFFFFF', band: '#F1F4F7', ink: '#1C2B33', a: '#0064E0', ai: '#FFFFFF', stripe: ['#0064E0', '#0082FB'], btn: '#0064E0', bi: '#FFFFFF', r: '999px', hi: '#0082FB' },
     microsoft:  { n: 'Microsoft',  s: 'light', paper: '#FFFFFF', panel: '#FFFFFF', band: '#F2F2F2', ink: '#262626', a: '#0067B8', ai: '#FFFFFF', hi: '#0078D4', stripe: ['#0078D4'], font: '"Segoe UI Variable Text", "Segoe UI Variable", "Segoe UI", system-ui, -apple-system, sans-serif', btn: '#0067B8', bi: '#FFFFFF', r: '2px' },
-    netflix:    { n: 'Netflix',    s: 'dark',  paper: '#141414', panel: '#181818', band: '#000000', ink: '#FFFFFF', a: '#F0303A', ai: '#FFFFFF', hi: '#E50914', stripe: ['#E50914'], font: '"Netflix Sans", "Helvetica Neue", Helvetica, Arial, sans-serif', btn: '#E50914', bi: '#FFFFFF', r: '4px' },
     nvidia:     { n: 'NVIDIA',     s: 'dark',  paper: '#0A0A0A', panel: '#161616', band: '#1C1C1C', ink: '#FFFFFF', a: '#76B900', ai: '#000000', stripe: ['#76B900'], btn: '#76B900', bi: '#000000', r: '2px' },
     openai:     { n: 'OpenAI',     s: 'light', paper: '#FFFFFF', panel: '#FFFFFF', band: '#F5F5F5', ink: '#000000', a: '#000000', ai: '#FFFFFF', btn: '#000000', bi: '#FFFFFF', r: '999px' },
     perplexity: { n: 'Perplexity', s: 'light', paper: '#FCFCF9', panel: '#FFFFFF', band: '#F3F3EE', ink: '#091717', a: '#176A75', ai: '#FFFFFF', hi: '#20808D', stripe: ['#20808D'], btn: '#091717', bi: '#FCFCF9', r: '10px' },
@@ -2643,12 +2583,13 @@ document.querySelectorAll('.trace').forEach(tr => {
 /* ───── hero: numbers count up, and each one links to its proof ───── */
 {
   const stats = [...document.querySelectorAll('.stat.go')];
-  stats.forEach(a => a.addEventListener('click', e => {
+  [...stats, ...document.querySelectorAll('.sk-go')].forEach(a => a.addEventListener('click', e => {
     e.preventDefault();
     const go = a.dataset.go;
     if (go === 'zuora') document.dispatchEvent(new CustomEvent('iv:role', { detail: 'Zuora' }));
-    else if (go === 'journey') $('#journey').scrollIntoView({ behavior: reduce ? 'auto' : 'smooth' });
+    else if (go === 'journey' || go === 'method') $('#' + go).scrollIntoView({ behavior: reduce ? 'auto' : 'smooth' });
     else $(`.pcard[data-p="${go}"]`)?.click();
+    if (a.dataset.m) $(`#eco-mode [data-m="${a.dataset.m}"]`)?.click();
     track('proof', go);
   }));
   if (!reduce) stats.forEach(a => {
@@ -2662,7 +2603,7 @@ document.querySelectorAll('.trace').forEach(tr => {
 /* ───── role lens: filter the work by skill ───── */
 {
   const L = {
-    ai:       ['AI & agents',         'Launched in-app LLM agents at Zuora with wide adoption and 3× faster setup, and has built four agent products since.'],
+    ai:       ['AI & agents',         'Launched in-app LLM agents at Zuora with wide adoption and 3× faster setup, then built the blueprint vision and materials buying agents.'],
     platform: ['Enterprise platform', 'Owns the $20MM ARR Extension Studio portfolio, the developer-facing layer of Zuora\'s platform.'],
     risk:     ['Risk & compliance',   'Launched GRC products at OneTrust to 3,500+ enterprise customers.'],
     zero:     ['0 → 1',               'Co-founded a Techstars-backed startup and grew it to thousands of users and $8K MRR.'],
