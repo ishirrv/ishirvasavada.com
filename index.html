@@ -425,6 +425,16 @@ pre.code .cm{color:var(--ink-3)}
 .cmp .vsep span{position:relative;padding:3px 0;background:var(--paper);font-family:var(--f-mono);font-size:10px;letter-spacing:.06em;text-transform:uppercase;color:var(--ink-3)}
 .cmp .vd .vv{font-size:15px}
 .cmp .eco-why{grid-column:1/-1;margin:0;padding:10px 14px;border-top:1px solid var(--rule);font-size:13px;min-height:0}
+.dm{grid-column:1/-1;padding:12px 14px;border-top:1px solid var(--rule)}
+.dm .vk{font-family:var(--f-mono);font-size:10.5px;letter-spacing:.06em;text-transform:uppercase;color:var(--ink-3)}
+.dm ul{display:grid;gap:5px;margin:8px 0;padding:0;list-style:none;font-size:12.5px;color:var(--ink-2)}
+.dm li{display:grid;grid-template-columns:78px minmax(0,1fr) 36px;gap:10px;align-items:center}
+.dm li > .num{text-align:right}
+.dm li i{height:6px;border-radius:3px;background:color-mix(in srgb,var(--ink) 9%,transparent);overflow:hidden}
+.dm li b{display:block;height:100%;border-radius:3px;background:var(--ink-3);transition:width .4s ease}
+.dm .dm-top{color:var(--ink);font-weight:600}
+.dm .dm-top b{background:var(--pc)}
+.dm .vs{font-size:12.5px;color:var(--ink-2)}
 .cmp .eco-why.agree{background:var(--ok-soft);color:var(--ink)}
 .cmp .eco-why.diff{background:var(--warn-soft);color:var(--ink)}
 .cmp .eco-why b{color:inherit}
@@ -1169,7 +1179,7 @@ html:has(.demo[open]){overflow:hidden}
       <div class="sk-ai-g">
         <div class="sk-s"><p>Agents</p><ul><li>Agentic workflows</li><li>Persistent agents</li><li>Multi-agent orchestration</li><li>Human-in-the-loop design</li></ul><a class="sk-go" href="#jc" data-go="jc">See it: Materials buying agent <span aria-hidden="true">→</span></a></div>
         <div class="sk-s"><p>Context and tools</p><ul><li>Context engineering</li><li>Agent skills</li><li>MCP &amp; tool use</li><li>Prototyping in code</li></ul><a class="sk-go" href="#method" data-go="method">See it: How I build with agents <span aria-hidden="true">→</span></a></div>
-        <div class="sk-s"><p>Models</p><ul><li>Computer vision</li><li>Multimodal LLMs</li><li>Decision models</li><li>Model selection &amp; cost</li></ul><a class="sk-go" href="#plan" data-go="plan">See it: Blueprint vision agent <span aria-hidden="true">→</span></a></div>
+        <div class="sk-s"><p>Models</p><ul><li>Computer vision</li><li>Multimodal LLMs</li><li>Decision models</li><li>Model selection &amp; cost</li></ul><a class="sk-go" href="#eco" data-go="eco" data-m="dm">See it: Ecodrop scan, rebuilt <span aria-hidden="true">→</span></a></div>
         <div class="sk-s"><p>Quality</p><ul><li>LLM evals</li><li>Guardrails</li><li>Computer-use testing</li></ul><a class="sk-go" href="#rules" data-go="rules">See it: Rules engine tests <span aria-hidden="true">→</span></a></div>
       </div>
     </div>
@@ -1296,8 +1306,8 @@ html:has(.demo[open]){overflow:hidden}
   <!-- Ecodrop -->
   <article class="build" aria-labelledby="h-eco">
     <div class="build-head">
-      <div><h3 id="h-eco">Ecodrop App</h3><p>The recycling startup I co-founded. Scan an item to see how the computer vision we shipped compares with a rebuild on a multimodal LLM.</p></div>
-      <div class="meta"><span class="chip a">computer vision</span><span class="chip">React Native</span><span class="chip">Techstars · AWS</span><span class="chip">gamification</span></div>
+      <div><h3 id="h-eco">Ecodrop App</h3><p>The recycling startup I co-founded. Scan an item to compare the computer vision we shipped with how I'd build it today: a multimodal LLM reads the photo and a decision model makes the call.</p></div>
+      <div class="meta"><span class="chip a">computer vision</span><span class="chip a">decision model</span><span class="chip">React Native</span><span class="chip">Techstars · AWS</span><span class="chip">gamification</span></div>
     </div>
     <dl class="brief">
       <div><dt>Who it's for</dt><dd>University students and staff, plus local merchants who fund the rewards</dd></div>
@@ -1353,6 +1363,7 @@ html:has(.demo[open]){overflow:hidden}
               <div class="vd" id="vd-then"></div>
               <div class="vsep" aria-hidden="true"><span>vs</span></div>
               <div class="vd" id="vd-now"></div>
+              <div class="dm" id="vd-dm"></div>
               <p class="eco-why" id="eco-why"></p>
             </div>
           </div>
@@ -1360,7 +1371,7 @@ html:has(.demo[open]){overflow:hidden}
       </div>
       <div class="pane">
         <div class="toolbar"><p class="small-h" style="margin:0">Trace</p>
-          <div class="seg" id="eco-mode" role="group" aria-label="Which pipeline to trace" style="margin:0"><button type="button" aria-pressed="true" data-m="then">Computer vision</button><button type="button" aria-pressed="false" data-m="now">Multimodal LLM</button></div>
+          <div class="seg" id="eco-mode" role="group" aria-label="Which pipeline to trace" style="margin:0"><button type="button" aria-pressed="true" data-m="then">Computer vision</button><button type="button" aria-pressed="false" data-m="now">Multimodal LLM</button><button type="button" aria-pressed="false" data-m="dm">+ Decision model</button></div>
         </div>
         <div class="trace" id="eco-trace"></div>
         <p class="small-h">Rewards · <span class="mono num" id="eco-pts">140</span> points</p>
@@ -1513,7 +1524,7 @@ html:has(.demo[open]){overflow:hidden}
       <div class="hx-out" aria-label="Then it goes live"><span aria-hidden="true">✓</span>Live</div>
     </div>
     <div class="mx-foot">
-      <p><b>Also part of the setup:</b> saved instructions agents can reuse (skills), the smallest model that handles each step well, and hosted platforms for long-running tasks.</p>
+      <p><b>Also part of the setup:</b> saved instructions agents can reuse (skills), the smallest model that handles each step well, and hosted platforms for long-running tasks. I also follow persistent agents, which keep working between sessions: Duet, Muse and dots.</p>
       <button class="btn mx-try" type="button" data-go="rules">Try the rules engine <span aria-hidden="true">→</span></button>
     </div>
   </div>
@@ -2074,21 +2085,21 @@ document.addEventListener('click', e => {
   const img = (d, alt) => `<img src="media/eco/${F[d.k]}.webp" alt="${alt ? esc(d.n) : ''}" decoding="async">`;
   const D = [
     {k:'bottle', n:'Plastic bottle', labels:[['Bottle',.98],['Plastic bottle',.96],['Water bottle',.93],['Plastic',.91]], mat:'Plastic', prod:'plastic bottle',
-      now:{item:'PET water bottle', mat:'Plastic #1', v:'yes', prep:'Empty it and leave the cap on.', c:.97}},
+      now:{item:'PET water bottle', mat:'Plastic #1', v:'yes', prep:'Empty it and leave the cap on.', c:.97, p:[.97,.02,.01]}},
     {k:'can', n:'Soda can', labels:[['Beverage can',.97],['Tin can',.93],['Aluminum can',.92],['Metal',.88]], mat:'Metal', prod:'soda can',
-      now:{item:'Aluminum soda can', mat:'Aluminum', v:'yes', prep:'Empty it. No need to crush it.', c:.98}},
+      now:{item:'Aluminum soda can', mat:'Aluminum', v:'yes', prep:'Empty it. No need to crush it.', c:.98, p:[.98,.01,.01]}},
     {k:'pizza', n:'Pizza box', labels:[['Pizza box',.95],['Cardboard',.92],['Box',.90],['Carton',.86]], mat:'Cardboard', prod:'cardboard box',
-      now:{item:'Pizza box, grease on the base', mat:'Corrugated cardboard', v:'part', prep:'Tear off the clean lid and recycle it. The greasy base goes in the trash.', c:.88}},
+      now:{item:'Pizza box, grease on the base', mat:'Corrugated cardboard', v:'part', prep:'Tear off the clean lid and recycle it. The greasy base goes in the trash.', c:.88, p:[.05,.88,.07], ask:'Is the bottom greasy?'}},
     {k:'box', n:'Shipping box', labels:[['Cardboard',.97],['Box',.95],['Shipping box',.93],['Carton',.88]], mat:'Cardboard', prod:'cardboard box',
-      now:{item:'Corrugated shipping box', mat:'Cardboard', v:'yes', prep:'Flatten it. Tape can stay on.', c:.98}},
+      now:{item:'Corrugated shipping box', mat:'Cardboard', v:'yes', prep:'Flatten it. Tape can stay on.', c:.98, p:[.98,.01,.01]}},
     {k:'glass', n:'Glass bottle', labels:[['Glass bottle',.97],['Bottle',.95],['Glass',.90],['Drinkware',.79]], mat:'Glass', prod:null,
-      now:{item:'Glass bottle', mat:'Glass', v:'no', prep:"This program doesn't take glass. Take it to a glass drop-off.", c:.96}},
+      now:{item:'Glass bottle', mat:'Glass', v:'no', prep:"This program doesn't take glass. Take it to a glass drop-off.", c:.96, p:[.02,.02,.96]}},
     {k:'lid', n:'Coffee cup lid', labels:[['Lid',.94],['Plastic',.90],['Cup',.83],['Drinkware',.78]], mat:'Plastic', prod:'plastic cup',
-      now:{item:'Black coffee-cup lid', mat:'Polystyrene #6', v:'no', prep:'Most curbside programs reject #6 plastic. It goes in the trash.', c:.84}},
+      now:{item:'Black coffee-cup lid', mat:'Polystyrene #6', v:'no', prep:'Most curbside programs reject #6 plastic. It goes in the trash.', c:.84, p:[.12,.04,.84], ask:'Is there a 6 on the lid?'}},
     {k:'jug', n:'Milk jug', labels:[['Milk jug',.95],['Plastic bottle',.92],['Jug',.90],['Plastic',.89]], mat:'Plastic', prod:'milk jug',
-      now:{item:'HDPE milk jug', mat:'Plastic #2', v:'yes', prep:'Rinse it and leave the cap on.', c:.97}},
+      now:{item:'HDPE milk jug', mat:'Plastic #2', v:'yes', prep:'Rinse it and leave the cap on.', c:.97, p:[.97,.02,.01]}},
     {k:'paper', n:'Newspaper', labels:[['Newspaper',.96],['Paper',.94],['Publication',.88],['Text',.77]], mat:'Paper', prod:'paper newspaper',
-      now:{item:'Newspaper', mat:'Paper', v:'yes', prep:'Keep it dry. No bag needed.', c:.99}},
+      now:{item:'Newspaper', mat:'Paper', v:'yes', prep:'Keep it dry. No bag needed.', c:.99, p:[.99,.01,0]}},
   ];
   const TIERS = [[150,'5% off'],[300,'10% off coupon'],[600,'15–20% off or $5 off'],[1000,'30–40% off'],[1300,'50% off or a free item']];
   let pts = 140, cur = 2, mode = 'then';
@@ -2102,6 +2113,9 @@ document.addEventListener('click', e => {
     const v = d.now.v, p = v === 'no' ? 0 : 10;
     n.className = 'vd ' + v;
     n.innerHTML = `<div class="vk">Multimodal LLM</div><div class="vv"><span>${VL[v]}</span><span class="vp">+${p}</span></div><div class="vs">${esc(d.now.prep)}</div>`;
+    const OPT = ['Accept', 'Accept part', 'Reject'], top = d.now.p.indexOf(Math.max(...d.now.p));
+    $('#vd-dm').innerHTML = `<div class="vk">Decision model</div><ul>${OPT.map((o, i) => `<li${i === top ? ' class="dm-top"' : ''}><span>${o}</span><i><b style="width:${d.now.p[i] * 100}%"></b></i><span class="num">${Math.round(d.now.p[i] * 100)}%</span></li>`).join('')}</ul>`
+      + `<div class="vs">${d.now.ask ? `Under 90%, so the app asks: “${esc(d.now.ask)}”` : 'Over 90%, so the app doesn’t need to ask.'}</div>`;
     const why = $('#eco-why');
     why.className = 'eco-why ' + (v === 'yes' ? 'agree' : 'diff');
     why.innerHTML = v === 'yes' ? '<b>Both accept it.</b> The LLM adds the prep step.'
@@ -2117,12 +2131,17 @@ document.addEventListener('click', e => {
       ['Material', `Matched “${d.mat}” on the materials list`, 'split labels into words → MaterialList'],
       ['Product', `User confirmed “${d.prod || d.n.toLowerCase()}”`, 'recyclableItems[material]'],
       ['Points', bad ? '+10 points for an item the program shouldn’t accept' : '+10 points', 'deposits.add(10)', bad],
-    ] : [
+    ] : mode === 'now' ? [
       ['Photo', 'Took the photo and sent it as an image', 'camera.capture()'],
       ['Rules', 'Loaded the program’s rules: paper, cardboard, plastic #1–2, aluminum and steel', 'context: program_rules'],
-      ['Classify', `${d.now.item}. ${d.now.mat}. ${Math.round(d.now.c*100)}% confident.`, `model.classify(image, rules) → { accepted: "${d.now.v}", confidence: ${d.now.c} }`],
-      ['Check', d.now.c < .9 ? 'Not sure enough, so it shows the photo and asks the user first' : 'Confident enough to skip asking', 'if confidence < 0.90 → ask'],
+      ['Classify', `${d.now.item}. ${d.now.mat}. ${VL[d.now.v]}.`, `llm.classify(image, rules) → "${d.now.v}"`],
       ['Points', `+${pts} points. ${d.now.prep}`, `deposits.add(${pts})`],
+    ] : [
+      ['Photo', 'Took the photo and sent it as an image', 'camera.capture()'],
+      ['Describe', `The LLM turned the photo into facts: ${d.now.item}. ${d.now.mat}.`, 'llm.describe(image) → { item, material, condition }'],
+      ['Decide', `The decision model scored three set answers: accept ${Math.round(d.now.p[0] * 100)}%, accept part ${Math.round(d.now.p[1] * 100)}%, reject ${Math.round(d.now.p[2] * 100)}%`, 'decide(facts, program_rules, ["accept", "part", "reject"])'],
+      ['Check', d.now.ask ? `Under 90%, so it asks the user: “${d.now.ask}”` : 'Over 90%, so it skips the question', 'if top < 0.90 → ask'],
+      ['Points', `${d.now.ask ? 'The user said yes. ' : ''}+${pts} points. ${d.now.prep}`, `deposits.add(${pts})`],
     ];
     rail($('#eco-trace'), rows.map(([t,o,c,w]) => ({t, o, c, st: w ? 'warn' : 'done'})), mode === 'then' ? (bad ? 4 : 2) : 2);
   }
@@ -2140,7 +2159,7 @@ document.addEventListener('click', e => {
     const cv = mode === 'then', v = cv ? 'yes' : d.now.v, gain = cv || v !== 'no' ? 10 : 0;
     $('#eco-res').innerHTML = `<div class="res-row"><span class="res-ic ${v}"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round">${RI[v]}</svg></span>`
       + `<div class="res-t"><b>${RT[v]}</b><span>${esc(cv ? d.n + ' · ' + d.mat : d.now.item)}</span></div><span class="res-pts${gain ? '' : ' zero'}">+${gain} pts</span></div>`
-      + `<p class="res-tip">${cv ? '' : esc(d.now.prep)}</p>`;
+      + `<p class="res-tip">${cv ? '' : (mode === 'dm' && d.now.ask ? `<b>${esc(d.now.ask)}</b> You said yes.<br>` : '') + esc(d.now.prep)}</p>`;
     return gain;
   }
   function show(i, scan) {
@@ -2565,6 +2584,7 @@ document.querySelectorAll('.trace').forEach(tr => {
     if (go === 'zuora') document.dispatchEvent(new CustomEvent('iv:role', { detail: 'Zuora' }));
     else if (go === 'journey' || go === 'method') $('#' + go).scrollIntoView({ behavior: reduce ? 'auto' : 'smooth' });
     else $(`.pcard[data-p="${go}"]`)?.click();
+    if (a.dataset.m) $(`#eco-mode [data-m="${a.dataset.m}"]`)?.click();
     track('proof', go);
   }));
   if (!reduce) stats.forEach(a => {
