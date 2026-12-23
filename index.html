@@ -1038,20 +1038,6 @@ html:has(.demo[open]){overflow:hidden}
 @media (max-width:900px){ .shelf{grid-template-columns:repeat(2,minmax(0,1fr));gap:0 20px} }
 @media (max-width:560px){ .shelf{grid-template-columns:1fr} }
 .badge .bs{font-size:12px;color:var(--ink-3);margin-top:2px}
-.local{display:flex;align-items:center;gap:8px;margin-top:6px;font-family:var(--f-mono);font-size:11.5px;letter-spacing:.02em;color:var(--ink-3)}
-.local i{flex:none;width:8px;height:8px;border-radius:50%;background:var(--sky,#FFC56E);box-shadow:0 0 0 3px color-mix(in srgb,var(--sky,#FFC56E) 28%,transparent)}
-:root:not([data-brand]) .hero{background:radial-gradient(ellipse 60% 80% at 100% 0%,color-mix(in srgb,var(--sky,transparent) 16%,transparent),transparent 70%);transition:background 2s}
-.colo{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;padding-block:40px 8px}
-.colo-card{padding:22px 24px;border:1px solid var(--rule);border-radius:16px;background:var(--panel)}
-.colo-card .small-h{margin-bottom:12px}
-.now,.built{margin:0;padding:0;font-size:var(--t-sm);line-height:1.5;color:var(--ink-2)}
-.now{list-style:none;display:grid;gap:10px}
-.now li{display:grid;grid-template-columns:84px minmax(0,1fr);gap:12px}
-.now b{font-family:var(--f-mono);font-size:11px;font-weight:500;letter-spacing:.06em;text-transform:uppercase;color:var(--ink-3);padding-top:2px}
-.now-t{color:var(--ink-3)}
-.built{padding-left:20px;display:grid;gap:8px}
-.built li::marker{font-family:var(--f-mono);font-size:12px;color:var(--ink-3)}
-@media (max-width:820px){ .colo{grid-template-columns:1fr} }
 .foot{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;padding-block:22px 28px;font-size:12.5px;color:var(--ink-3);border-top:1px solid var(--rule)}
 .foot a{color:inherit;text-decoration:none}.foot a:hover{color:var(--ink)}
 
@@ -1190,7 +1176,7 @@ html:has(.demo[open]){overflow:hidden}
     <div>
       <div class="who">
         <img class="avatar" src="media/ishir-portrait.webp" alt="" width="64" height="64">
-        <div><div class="name">Ishir Vasavada</div><div class="sub">Product generalist · Builder · Techstars founder</div><div class="local" id="local" hidden><i aria-hidden="true"></i><span id="local-t"></span></div></div>
+        <div><div class="name">Ishir Vasavada</div><div class="sub">Product generalist · Builder · Techstars founder</div></div>
       </div>
       <h1 id="h-hero">I make complex products <em>feel simple.</em></h1>
       <p class="intro">Hi, I'm Ishir, a product manager based out of Atlanta, Georgia. Across 6+ years in enterprise software, startups and finance, I've led products tied to <strong>$50MM+</strong> in revenue, deals and savings. I co-founded a Techstars-backed startup. At Zuora, I pitched AI agents to leadership in January 2023, then launched them in our billing platform.</p>
@@ -1578,26 +1564,6 @@ html:has(.demo[open]){overflow:hidden}
   </div>
   <p class="fine" id="fine" hidden>This site keeps simple visit stats without cookies, and saves questions sent to the assistant.</p>
 </section>
-
-<section class="wrap colo" aria-label="Now, and how this site is built">
-  <div class="colo-card">
-    <p class="small-h">Now</p>
-    <ul class="now">
-      <li><b>Work</b><span>Senior PM on Zuora's Platform Foundations team, bringing AI agents into the billing platform</span></li>
-      <li><b>Building</b><span>The live demos on this site, each based on work I shipped</span></li>
-      <li><b>Based</b><span>Atlanta, Georgia<span class="now-t" id="now-t"></span></span></li>
-    </ul>
-  </div>
-  <div class="colo-card">
-    <p class="small-h">How I built this site</p>
-    <ol class="built">
-      <li>I wrote down what each demo should show and how I'd know it works, the way I write specs at work.</li>
-      <li>An AI coding agent wrote the code. I reviewed every change and edited the copy.</li>
-      <li>Automated browser tests check each change in light and dark mode and on a phone before it ships.</li>
-      <li>It's one HTML file with no framework, hosted on GitHub Pages. A change goes live in about a minute.</li>
-    </ol>
-  </div>
-</section>
 </main>
 <footer class="foot wrap"><span>© 2026 Ishir Vasavada · Atlanta</span><a href="#top">Back to top ↑</a></footer>
 
@@ -1648,24 +1614,6 @@ function track(type, detail) {
   try { navigator.sendBeacon(API + (type === 'visit' ? '/v' : '/e'), body); } catch { /* stats are best-effort */ }
 }
 track('visit');
-
-/* ───── Atlanta time: the hero light follows the time of day where I live ───── */
-(() => {
-  const PH = [[0, 'night', '#5B6CFF'], [5, 'early morning', '#FF9A76'], [8, 'morning', '#FFC56E'], [12, 'afternoon', '#7FB6FF'], [17, 'golden hour', '#FFA53D'], [19.5, 'evening', '#B07CFF'], [21.5, 'night', '#5B6CFF']];
-  const fmt = new Intl.DateTimeFormat('en-US', { timeZone: 'America/New_York', hour: 'numeric', minute: '2-digit', hourCycle: 'h12' });
-  const hm = new Intl.DateTimeFormat('en-US', { timeZone: 'America/New_York', hour: 'numeric', minute: 'numeric', hourCycle: 'h23' });
-  function tick() {
-    const d = new Date(), p = Object.fromEntries(hm.formatToParts(d).map(x => [x.type, x.value]));
-    const h = (+p.hour % 24) + (+p.minute) / 60;
-    const [, label, sky] = PH.filter(x => x[0] <= h).pop();
-    const t = fmt.format(d);
-    document.documentElement.style.setProperty('--sky', sky);
-    $('#local-t').textContent = `${t} in Atlanta · ${label}`;
-    $('#local').hidden = false;
-    $('#now-t').textContent = ` · ${t} there now`;
-  }
-  tick(); setInterval(tick, 30000);
-})();
 {
   let shown = Date.now(), total = 0;
   addEventListener('visibilitychange', () => {
