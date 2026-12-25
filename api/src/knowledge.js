@@ -47,7 +47,7 @@ Experience
 - Builds end to end with AI tools alongside engineering.
 
 2. Co-founder, Product & Strategy, Ecodrop Technologies (Atlanta, Aug 2019 to Jul 2023)
-- Recycling marketplace that grew to thousands of users, 15+ merchant partners and 4 university customers at $8K MRR. Raised $200K+ through the Techstars and AWS accelerators.
+- Recycling marketplace that grew to thousands of users, 15+ merchant partners and 4 university customers at $8.5K MRR. Raised $200K+ through the Techstars and AWS accelerators.
 - Led discovery through launch of a React Native app using computer vision, a companion reverse vending machine and a merchant-funded rewards program, with a live feed and leaderboard to make recycling a game.
 - Led a cross-functional team of 5+ engineers and designers, and shipped a web analytics tool alongside the app.
 - U.S. patent pending 63/502,475: Systems and Methods for Waste Management Using a Mobile Application.
